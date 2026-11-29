@@ -1,28 +1,14 @@
 {
   "tasks": [
     {
-      "title": "範例報告與 PDF 預覽",
-      "request": "加上 demo 展示結果，並提供 PDF 預覽（中英文版）",
-      "summary": "新增不用登入就能看的範例報告頁，結果畫面抽成共用元件，並加上 PDF 預覽視窗與三顆操作按鈕。AI 問答後來依要求移除。",
+      "title": "發布 v0.2.4／v0.2.5",
+      "request": "發 v0.2.4、v0.2.5，建置時加上檢查",
+      "summary": "技能版更新到 0.2.5：修正 opencode 模型偵測、PDF 產生時檢查字數註記與語言是否相符；建置腳本在沒用專案虛擬環境時給出明確提示。外掛成品已重建並提交。",
       "items": [
-        { "ref": "frontend/app/demo/page.tsx", "change": "new", "note": "新的範例報告頁，依介面語言載入中文或英文的 NVDA 範例，讓訪客不用先跑分析就能看到成果。" },
-        { "ref": "frontend/components/analysis/ResultsView.tsx", "change": "new", "note": "把結果畫面抽成共用元件，範例頁和真實結果頁看到一樣的內容，並有返回報告、開始分析、PDF 預覽三個按鈕。" },
-        { "ref": "frontend/components/analysis/PdfPreviewModal.tsx", "change": "new", "note": "做出 PDF 預覽視窗，使用者可先看過再下載。" },
-        { "ref": "frontend/hooks/usePdfPreview.ts", "change": "new", "note": "負責向伺服器要 PDF、處理失敗重試，關閉時清掉暫存檔。" },
-        { "ref": "frontend/lib/pdf-request.ts", "change": "new", "note": "把報告內容和語言整理成產生 PDF 需要的資料。" },
-        { "ref": "frontend/components/home/Hero.tsx", "change": "changed", "note": "首頁新增「查看範例報告」入口，讓人一進來就能看範例。" }
-      ]
-    },
-    {
-      "title": "價格圖與時間範圍",
-      "request": "價格線與交易量圖改成 lightweight-charts 格式，並可切換不同時間範圍與增長率",
-      "summary": "歷史圖與即時圖都換成 TradingView 圖表（價格在上、成交量在下），並新增 1 個月到全部的時間範圍切換，增長率隨範圍重算。",
-      "items": [
-        { "ref": "frontend/components/analysis/LwcPriceChart.tsx", "change": "new", "note": "新的價格與成交量圖，取代原本分開的兩張圖，並在滑過時顯示開高低收。" },
-        { "ref": "frontend/components/analysis/PriceChart.tsx", "change": "changed", "note": "歷史圖改用新圖表，並加入時間範圍按鈕、資料範圍與依範圍重算的增長率。" },
-        { "ref": "frontend/components/analysis/LivePriceChart.tsx", "change": "changed", "note": "即時圖也改用新圖表，盤前盤後的成交量以淡色區分。" },
-        { "ref": "frontend/lib/chart-data.ts", "change": "new", "note": "把價格資料整理成圖表可用的格式並依漲跌標色。" },
-        { "ref": "frontend/lib/price-range.ts", "change": "new", "note": "依選的期間切出資料並算出該期間的增長率。" }
+        {"ref": "skill-src/tradingagentsx-analyze/scripts/model_detect.py", "change": "changed", "note": "opencode 新版的模型資訊改從新位置讀取，報告署名才不會顯示 unknown。"},
+        {"ref": "skill-src/tradingagentsx-analyze/scripts/render_pdf.py", "change": "changed", "note": "產生 PDF 前檢查報告的字數註記與語言是否相符，避免英文報告出現中文註記。"},
+        {"ref": "scripts/build_skill.py", "change": "changed", "note": "缺少套件時改印清楚說明，告訴使用者要改用專案虛擬環境，而不是丟出一長串錯誤。"},
+        {"ref": "plugins/tradingagentsx/.claude-plugin/plugin.json", "change": "changed", "note": "版本號更新為 0.2.5，讓使用者能收到更新。"}
       ]
     }
   ]

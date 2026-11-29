@@ -1,0 +1,20 @@
+{
+  "files": {
+    "skill-src/tradingagentsx-analyze/scripts/fetch_data.py": {
+      "name": "技能取資料腳本",
+      "description": "用專案的資料來源抓價格、基本面、新聞與社群資料並存成檔案，供技能分析使用。"
+    },
+    "skill-src/tradingagentsx-analyze/scripts/indicators.py": {
+      "name": "離線技術指標",
+      "description": "不需連網就能檢查日線資料並算出均線、RSI、MACD 等指標。"
+    },
+    "skill-src/tradingagentsx-analyze/scripts/model_detect.py": {
+      "name": "模型偵測",
+      "description": "從執行環境找出實際在跑分析的模型，讓報告署名正確。"
+    },
+    "skill-src/tradingagentsx-analyze/scripts/render_pdf.py": {
+      "name": "技能 PDF 產生",
+      "description": "把各分析師的報告合併成 PDF，版面沿用網頁版，並檢查語言與字數註記。"
+    }
+  }
+}

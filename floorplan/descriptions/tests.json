@@ -23,6 +23,42 @@
     "tests/test_new_listing.py": {
       "name": "新上市股票測試",
       "description": "確認剛上市、日線不足的股票，會改用盤中資料並正確標示。"
+    },
+    "tests/test_pdf_orphan_pages.py": {
+      "name": "PDF 孤頁測試",
+      "description": "確認章節最後一頁只剩一點內容時，會縮小行距塞回前一頁。"
+    },
+    "tests/test_rate_limit.py": {
+      "name": "請求頻率限制測試",
+      "description": "確認偽造來源位址無法繞過限流，且過期的紀錄會被清掉。"
+    },
+    "tests/test_security_hardening.py": {
+      "name": "安全加固測試",
+      "description": "確認登入金鑰設定不安全時伺服器拒絕啟動，且錯誤訊息不外洩上游原文。"
+    },
+    "tests/test_skill_build.py": {
+      "name": "技能建置測試",
+      "description": "確認技能與外掛能正確組裝、打包，且重複建置結果完全一致。"
+    },
+    "tests/test_skill_fetch_data.py": {
+      "name": "技能取資料測試",
+      "description": "用假資料確認技能的資料蒐集腳本會依序抓價格、基本面、新聞與社群並存檔。"
+    },
+    "tests/test_skill_indicators.py": {
+      "name": "技能技術指標測試",
+      "description": "確認離線技術指標與資料檢查的算法正確，資料不足時不亂填。"
+    },
+    "tests/test_skill_model_detect.py": {
+      "name": "技能模型偵測測試",
+      "description": "確認能從執行環境找出實際在跑分析的模型名稱。"
+    },
+    "tests/test_skill_render_pdf.py": {
+      "name": "技能 PDF 測試",
+      "description": "實際產生中英文 PDF，確認缺報告、缺字型、壞資料時行為正確。"
+    },
+    "tests/test_url_guard.py": {
+      "name": "網址防護測試",
+      "description": "確認使用者自訂的 AI 網址不能指向內網或非網頁協定。"
     }
   }
 }

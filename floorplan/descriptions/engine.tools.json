@@ -32,10 +32,6 @@
       "name": "AI 輸出清理",
       "description": "修正 AI 回答中的亂碼、多餘開場白，並在被截斷時加註提醒。"
     },
-    "tradingagents/agents/utils/prompts.py": {
-      "name": "AI 指示文字",
-      "description": "集中管理各角色的指示、各份報告的摘要指示與語言要求（英文或繁體中文）。"
-    },
     "tradingagents/agents/utils/technical_indicators_tools.py": {
       "name": "查技術指標工具",
       "description": "讓 AI 查詢均線、RSI、MACD、布林通道等技術指標。"

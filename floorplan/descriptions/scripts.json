@@ -35,6 +35,10 @@
     "scripts/ensure_venv.sh": {
       "name": "Python 環境準備",
       "description": "第一次使用時建立專案的 Python 環境並裝好套件，之後每次自動啟用。"
+    },
+    "scripts/build_skill.py": {
+      "name": "技能建置腳本",
+      "description": "把技能原始碼組裝成可安裝的外掛與 zip；沒用專案虛擬環境時會明確提示怎麼改。"
     }
   }
 }

@@ -107,6 +107,14 @@
     "frontend/lib/price-range.ts": {
       "name": "價格時間範圍",
       "description": "依選的期間（1 個月到全部）切出價格資料，並算出該期間的增長率與起訖日。"
+    },
+    "frontend/lib/oauth-state.test.ts": {
+      "name": "登入防偽驗證碼測試",
+      "description": "確認驗證碼只能用一次，對不上就拒絕。"
+    },
+    "frontend/lib/oauth-state.ts": {
+      "name": "登入防偽驗證碼",
+      "description": "登入前產生一次性隨機碼，Google 導回後必須對得上才放行，防止被人冒用登入。"
     }
   }
 }

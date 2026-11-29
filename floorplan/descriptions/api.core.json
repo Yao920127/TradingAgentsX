@@ -11,6 +11,14 @@
     "backend/app/core/cors.py": {
       "name": "允許呼叫的網站",
       "description": "決定哪些網站網址可以向主伺服器發出請求。"
+    },
+    "backend/app/core/rate_limit.py": {
+      "name": "請求頻率限制",
+      "description": "依來源位址限制請求次數，不信任可偽造的來源標頭，並定期清掉過期紀錄。"
+    },
+    "backend/app/core/url_guard.py": {
+      "name": "外部網址檢查",
+      "description": "使用者填的 AI 服務網址必須是公開的 https 位址，擋掉內網與雲端內部位址。"
     }
   }
 }

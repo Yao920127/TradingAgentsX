@@ -6,11 +6,11 @@
     },
     "backend/app/services/auth_utils.py": {
       "name": "登入通行證與加密",
-      "description": "簽發與驗證登入通行證，並加解密存到雲端的金鑰設定。"
+      "description": "簽發與驗證登入通行證、加解密雲端金鑰設定；正式環境密鑰沒設好就拒絕啟動。"
     },
     "backend/app/services/chat_service.py": {
       "name": "報告聊天",
-      "description": "把報告內容和使用者問題交給使用者選的 AI 模型，取回回答。"
+      "description": "把報告與問題交給使用者選的 AI 模型取回回答，錯誤只顯示可安全公開的訊息。"
     },
     "backend/app/services/download_service.py": {
       "name": "組合下載報告",

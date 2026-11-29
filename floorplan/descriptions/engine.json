@@ -1,0 +1,68 @@
+{
+  "files": {
+    "tradingagents/agents/prompts/__init__.py": {
+      "name": "提示詞總入口",
+      "description": "集中提供 12 位分析師與辯論者的提示詞，其他程式一律從這裡取用。"
+    },
+    "tradingagents/agents/prompts/aggressive_debator.py": {
+      "name": "激進辯論者提示詞",
+      "description": "規定激進派風險辯論者怎麼說話：主張承擔高風險換取高報酬、反駁保守與中立的顧慮。"
+    },
+    "tradingagents/agents/prompts/bear_researcher.py": {
+      "name": "看跌研究員提示詞",
+      "description": "規定看跌研究員如何整理下跌理由，並反駁看漲方的論點。"
+    },
+    "tradingagents/agents/prompts/bull_researcher.py": {
+      "name": "看漲研究員提示詞",
+      "description": "規定看漲研究員如何整理上漲理由，並反駁看跌方的論點。"
+    },
+    "tradingagents/agents/prompts/common.py": {
+      "name": "共用語言與格式規則",
+      "description": "所有分析師共用的規定：回答用哪種語言、報告怎麼排版、結尾要寫什麼。"
+    },
+    "tradingagents/agents/prompts/conservative_debator.py": {
+      "name": "保守辯論者提示詞",
+      "description": "規定保守派風險辯論者如何強調虧損風險、質疑激進方的主張。"
+    },
+    "tradingagents/agents/prompts/fundamentals_analyst.py": {
+      "name": "基本面分析師提示詞",
+      "description": "規定基本面分析師要看哪些財報與公司數字，並寫成報告。"
+    },
+    "tradingagents/agents/prompts/market_analyst.py": {
+      "name": "技術面分析師提示詞",
+      "description": "規定技術面分析師如何用價格與技術指標判斷走勢，並寫成報告。"
+    },
+    "tradingagents/agents/prompts/neutral_debator.py": {
+      "name": "中立辯論者提示詞",
+      "description": "規定中立派風險辯論者如何平衡激進與保守兩邊的看法。"
+    },
+    "tradingagents/agents/prompts/news_analyst.py": {
+      "name": "新聞分析師提示詞",
+      "description": "規定新聞分析師如何整理近期新聞與總體消息，並寫成報告。"
+    },
+    "tradingagents/agents/prompts/principles.py": {
+      "name": "分析與辯論原則",
+      "description": "分析師與辯論者共同遵守的原則，例如以證據為準、不編造數字。"
+    },
+    "tradingagents/agents/prompts/report_summarizer.py": {
+      "name": "報告摘要提示詞",
+      "description": "規定如何把每份分析報告各自壓縮成重點，避免不同報告的數字混在一起。"
+    },
+    "tradingagents/agents/prompts/research_manager.py": {
+      "name": "研究經理提示詞",
+      "description": "規定研究經理如何聽完多空辯論後，下結論並交給交易員。"
+    },
+    "tradingagents/agents/prompts/risk_manager.py": {
+      "name": "風險經理提示詞",
+      "description": "規定風險經理如何聽完風險辯論後，做出最終買入、持有或賣出決定。"
+    },
+    "tradingagents/agents/prompts/social_analyst.py": {
+      "name": "社群情緒分析師提示詞",
+      "description": "規定社群情緒分析師如何整理網路討論的氣氛，並寫成報告。"
+    },
+    "tradingagents/agents/prompts/trader.py": {
+      "name": "交易員提示詞",
+      "description": "規定交易員如何把研究經理的結論變成具體的交易提案。"
+    }
+  }
+}
