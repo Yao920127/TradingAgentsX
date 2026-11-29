@@ -480,6 +480,33 @@
           "note": "結果頁顯示最終建議；也可以請伺服器產生 PDF 下載。"
         }
       ]
+    },
+    {
+      "id": "run-skill",
+      "title": "在 Claude／Codex 裡用技能分析一支股票",
+      "description": "不架伺服器，直接在對話裡輸入股票代碼與日期，產出報告與 PDF。",
+      "steps": [
+        {
+          "node": "skill.plugin",
+          "note": "使用者用 /plugin install 或 npx skills 裝好技能，之後在對話裡輸入「分析 NVDA 2026-11-26」。"
+        },
+        {
+          "node": "skill-src/tradingagentsx-analyze/SKILL.md",
+          "note": "技能說明書指揮模型依序扮演 12 位分析師、辯論與決策，每一步套用同一套提示詞。"
+        },
+        {
+          "node": "skill-src/tradingagentsx-analyze/scripts/fetch_data.py",
+          "note": "取資料腳本用複製進外掛的資料來源，抓價格、基本面、新聞與社群資料。"
+        },
+        {
+          "node": "skill-src/tradingagentsx-analyze/scripts/indicators.py",
+          "note": "離線算出技術指標，並核對資料筆數與收盤價總和，避免轉寫出錯。"
+        },
+        {
+          "node": "skill-src/tradingagentsx-analyze/scripts/render_pdf.py",
+          "note": "把 12 份報告合併成 PDF，版面沿用網頁版，並檢查語言與字數註記。"
+        }
+      ]
     }
   ],
   "tour": [
@@ -507,6 +534,11 @@
       "node": "ext.market",
       "title": "資料從哪來",
       "note": "美股用 Yahoo 與 Alpha Vantage，台股用 FinMind，另有多個新聞與社群來源。"
+    },
+    {
+      "node": "skill",
+      "title": "不用伺服器的技能版",
+      "note": "同一套分析流程也包成技能，直接在 Claude Code、Codex 或 opencode 裡用；成品由建置腳本自動產生，原始碼在 skill-src。"
     },
     {
       "node": "frontend/components/analysis/AnalysisForm.tsx",
