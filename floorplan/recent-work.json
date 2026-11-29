@@ -5,10 +5,21 @@
       "request": "發 v0.2.4、v0.2.5，建置時加上檢查",
       "summary": "技能版更新到 0.2.5：修正 opencode 模型偵測、PDF 產生時檢查字數註記與語言是否相符；建置腳本在沒用專案虛擬環境時給出明確提示。外掛成品已重建並提交。",
       "items": [
-        {"ref": "skill-src/tradingagentsx-analyze/scripts/model_detect.py", "change": "changed", "note": "opencode 新版的模型資訊改從新位置讀取，報告署名才不會顯示 unknown。"},
-        {"ref": "skill-src/tradingagentsx-analyze/scripts/render_pdf.py", "change": "changed", "note": "產生 PDF 前檢查報告的字數註記與語言是否相符，避免英文報告出現中文註記。"},
-        {"ref": "scripts/build_skill.py", "change": "changed", "note": "缺少套件時改印清楚說明，告訴使用者要改用專案虛擬環境，而不是丟出一長串錯誤。"},
-        {"ref": "plugins/tradingagentsx/.claude-plugin/plugin.json", "change": "changed", "note": "版本號更新為 0.2.5，讓使用者能收到更新。"}
+        {
+          "ref": "skill-src/tradingagentsx-analyze/scripts/model_detect.py",
+          "change": "changed",
+          "note": "opencode 新版的模型資訊改從新位置讀取，報告署名才不會顯示 unknown。"
+        },
+        {
+          "ref": "skill-src/tradingagentsx-analyze/scripts/render_pdf.py",
+          "change": "changed",
+          "note": "產生 PDF 前檢查報告的字數註記與語言是否相符，避免英文報告出現中文註記。"
+        },
+        {
+          "ref": "scripts/build_skill.py",
+          "change": "changed",
+          "note": "缺少套件時改印清楚說明，告訴使用者要改用專案虛擬環境，而不是丟出一長串錯誤。"
+        }
       ]
     }
   ]

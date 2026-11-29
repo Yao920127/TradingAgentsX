@@ -238,29 +238,26 @@
       "id": "skill",
       "label": "Claude／Codex 技能版",
       "summary": "把 12 位分析師流程包成可安裝的技能（skill），讓使用者在 Claude Code、Codex、opencode 裡直接輸入股票代碼就能產出報告與 PDF，不必架伺服器。",
-      "children": [
-        {
-          "id": "skill.source",
-          "label": "技能原始碼",
-          "summary": "技能的唯一手寫來源：說明書、取資料與產生 PDF 的腳本。改這裡，再用建置腳本產生外掛。",
-          "kind": "library",
-          "paths": [
-            "skill-src"
-          ]
-        },
-        {
-          "id": "skill.plugin",
-          "label": "可安裝的外掛",
-          "summary": "由建置腳本自動產生、提交進 git 的外掛成品（含複製過來的資料來源程式），供 /plugin install 與 npx skills 安裝；不要手改。",
-          "kind": "library",
-          "paths": [
-            "plugins"
-          ]
-        }
-      ],
       "kind": "library",
+      "paths": []
+    },
+    {
+      "id": "skill.source",
+      "parent": "skill",
+      "label": "技能原始碼",
+      "kind": "library",
+      "summary": "技能的唯一手寫來源：說明書、取資料與產生 PDF 的腳本。改這裡，再用建置腳本產生外掛。",
       "paths": [
-        "skill-src",
+        "skill-src"
+      ]
+    },
+    {
+      "id": "skill.plugin",
+      "parent": "skill",
+      "label": "可安裝的外掛",
+      "kind": "library",
+      "summary": "由建置腳本自動產生、提交進 git 的外掛成品（含複製過來的資料來源程式），供 /plugin install 與 npx skills 安裝；不要手改。",
+      "paths": [
         "plugins"
       ]
     },
@@ -491,7 +488,7 @@
           "note": "使用者用 /plugin install 或 npx skills 裝好技能，之後在對話裡輸入「分析 NVDA 2026-11-26」。"
         },
         {
-          "node": "skill-src/tradingagentsx-analyze/SKILL.md",
+          "node": "skill.source",
           "note": "技能說明書指揮模型依序扮演 12 位分析師、辯論與決策，每一步套用同一套提示詞。"
         },
         {
