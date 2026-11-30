@@ -17,8 +17,6 @@ from backend.app.models.schemas import (
     TaskCreatedResponse,
     TaskStatusResponse,
     DownloadRequest,
-    ChatRequest,
-    ChatResponse,
     ValidateKeysRequest,
     ValidateKeysResponse,
 )
@@ -579,45 +577,6 @@ async def delete_pdf_temp(temp_id: str):
     """Delete a cached PDF (called when user closes the preview modal without downloading)."""
     _pdf_cache.pop(temp_id, None)
     return {"ok": True}
-
-
-@router.post("/chat", response_model=ChatResponse)
-async def chat_with_report(request: ChatRequest):
-    """
-    Chat with the analysis report using the user's LLM.
-    
-    Sends the analysis reports as context to the LLM along with
-    the user's question, and returns the assistant's answer.
-    
-    Args:
-        request: Chat request with message, reports context, and LLM config
-        
-    Returns:
-        ChatResponse: Assistant's reply
-    """
-    from backend.app.services.chat_service import ChatServiceError, GENERIC_CHAT_ERROR, chat_with_reports
-    
-    try:
-        reply = await chat_with_reports(
-            message=request.message,
-            reports=request.reports,
-            ticker=request.ticker,
-            analysis_date=request.analysis_date,
-            history=request.history,
-            model=request.model,
-            api_key=request.api_key,
-            base_url=request.base_url,
-            language=request.language or "zh-TW",
-        )
-        
-        return ChatResponse(reply=reply)
-        
-    except ChatServiceError as e:
-        logger.error(f"Chat failed: {str(e)}", exc_info=True)
-        raise HTTPException(status_code=500, detail=f"Chat failed: {str(e)}")
-    except Exception as e:
-        logger.error(f"Chat failed unexpectedly: {str(e)}", exc_info=True)
-        raise HTTPException(status_code=500, detail=f"Chat failed: {GENERIC_CHAT_ERROR}")
 
 
 @router.post("/validate-keys", response_model=ValidateKeysResponse)

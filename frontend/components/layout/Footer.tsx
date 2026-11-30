@@ -3,13 +3,7 @@
  */
 "use client";
 
-import { usePathname } from "next/navigation";
-
 export function Footer() {
-  const pathname = usePathname();
-
-  if (pathname === "/history/chat") return null;
-
   return (
     <footer className="bg-near-black text-white">
       <div className="container mx-auto px-4 py-8">

@@ -19,8 +19,6 @@ export function Header() {
   const { t } = useLanguage();
   const pathname = usePathname();
 
-  if (pathname === "/history/chat") return null;
-
   // The analysis results page renders already-generated report text, which
   // stays fixed in whichever language it was produced in. Switching the UI
   // locale there would leave the page showing report content and chrome in

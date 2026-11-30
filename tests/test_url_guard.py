@@ -6,7 +6,7 @@ from pydantic import ValidationError
 
 from backend.app.core import url_guard
 from backend.app.core.url_guard import validate_outbound_url
-from backend.app.models.schemas import AnalysisRequest, ChatRequest, ValidateKeysRequest
+from backend.app.models.schemas import AnalysisRequest, ValidateKeysRequest
 
 
 def _fake_resolver(mapping):
@@ -98,22 +98,6 @@ def test_opt_in_still_rejects_non_http_schemes(monkeypatch):
     monkeypatch.setenv("ALLOW_PRIVATE_LLM_URLS", "true")
     with pytest.raises(ValueError):
         validate_outbound_url("file:///etc/passwd")
-
-
-def test_chat_request_rejects_internal_base_url():
-    with pytest.raises(ValidationError):
-        ChatRequest(
-            message="hi", reports={}, ticker="NVDA", analysis_date="2026-11-27",
-            model="m", api_key="k", base_url="https://169.254.169.254/",
-        )
-
-
-def test_chat_request_default_base_url_is_valid():
-    req = ChatRequest(
-        message="hi", reports={}, ticker="NVDA", analysis_date="2026-11-27",
-        model="m", api_key="k",
-    )
-    assert req.base_url == "https://api.openai.com/v1"
 
 
 def test_validate_keys_rejects_internal_custom_base_url():

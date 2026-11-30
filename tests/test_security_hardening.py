@@ -1,5 +1,4 @@
 """安全加固：JWT secret 啟動檢查，以及錯誤回應不得洩漏上游原文。"""
-import asyncio
 import logging
 
 import pytest
@@ -8,7 +7,6 @@ from fastapi.testclient import TestClient
 from backend.app.api import auth as auth_module
 from backend.app.db import get_db
 from backend.app.main import app
-from backend.app.services import chat_service
 from backend.app.services.auth_utils import DEFAULT_DEV_JWT_SECRET, resolve_jwt_secret
 
 LEAK_MARKER = "UPSTREAM-SECRET-MARKER-7f3a"
@@ -46,65 +44,11 @@ def test_development_uses_configured_secret():
     assert resolve_jwt_secret({"JWT_SECRET": "custom-dev-secret"}) == "custom-dev-secret"
 
 
-# ---------- /api/chat ----------
-
-CHAT_PAYLOAD = {
-    "message": "hi",
-    "reports": {},
-    "ticker": "NVDA",
-    "analysis_date": "2026-11-27",
-    "model": "m",
-    "api_key": "k",
-}
-
+# ---------- fixtures ----------
 
 @pytest.fixture
 def client():
     return TestClient(app)
-
-
-def _fake_chat(exc: Exception):
-    async def fake(**kwargs):
-        raise exc
-
-    return fake
-
-
-def test_chat_unexpected_error_does_not_leak_details(client, monkeypatch):
-    monkeypatch.setattr(chat_service, "chat_with_reports", _fake_chat(RuntimeError(LEAK_MARKER)))
-    response = client.post("/api/chat", json=CHAT_PAYLOAD)
-    assert response.status_code == 500
-    assert LEAK_MARKER not in response.text
-
-
-def test_chat_service_error_message_is_passed_through(client, monkeypatch):
-    monkeypatch.setattr(chat_service, "chat_with_reports", _fake_chat(chat_service.ChatServiceError("請稍後再試")))
-    response = client.post("/api/chat", json=CHAT_PAYLOAD)
-    assert response.status_code == 500
-    assert "請稍後再試" in response.text
-
-
-def test_chat_service_masks_unrecognised_llm_errors(monkeypatch):
-    class BoomClient:
-        def __init__(self, **kwargs):
-            pass
-
-        class chat:
-            class completions:
-                @staticmethod
-                async def create(**kwargs):
-                    raise RuntimeError(LEAK_MARKER)
-
-    monkeypatch.setattr(chat_service, "AsyncOpenAI", BoomClient)
-
-    with pytest.raises(chat_service.ChatServiceError) as exc_info:
-        asyncio.run(
-            chat_service.chat_with_reports(
-                message="hi", reports={}, ticker="NVDA", analysis_date="2026-11-27", history=None,
-                model="m", api_key="k", base_url="https://api.openai.com/v1",
-            )
-        )
-    assert LEAK_MARKER not in str(exc_info.value)
 
 
 # ---------- Google OAuth ----------

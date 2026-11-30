@@ -791,7 +791,7 @@ export const en = {
     members: "members",
   },
 
-  // Chat
+  // Demo
   demo: {
     viewDemo: "View sample report",
     nav: "Demo",
@@ -799,18 +799,6 @@ export const en = {
     loadFailed: "Failed to load the demo. Please try again later.",
     banner: "This is a sample NVDA analysis report. Browse the full content, then preview or download the PDF.",
     startOwn: "Start your own analysis",
-  },
-  chat: {
-    title: "Ask About Report",
-    placeholder: "Ask about this analysis report...",
-    send: "Send",
-    thinking: "Thinking...",
-    error: "Failed to get response. Please try again.",
-    emptyState: "Ask any question about this analysis report",
-    emptyHint: "e.g. \"What are the main risk factors?\"",
-    noApiKey: "Please configure your API key in settings first.",
-    allReports: "All Reports",
-    clearChat: "Clear chat",
   },
 };
 

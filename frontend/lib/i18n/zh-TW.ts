@@ -722,7 +722,7 @@ export const zhTW = {
     members: "位",
   },
 
-  // Chat
+  // Demo
   demo: {
     viewDemo: "查看範例報告",
     nav: "範例",
@@ -730,17 +730,5 @@ export const zhTW = {
     loadFailed: "範例載入失敗，請稍後再試",
     banner: "這是 NVDA 的範例分析報告，你可以瀏覽完整內容，並預覽、下載 PDF。",
     startOwn: "開始自己的分析",
-  },
-  chat: {
-    title: "報告問答",
-    placeholder: "詢問有關此分析報告的問題...",
-    send: "發送",
-    thinking: "思考中...",
-    error: "回覆失敗，請稍後再試",
-    emptyState: "對此分析報告提出任何問題",
-    emptyHint: "例如：「主要的風險因素有哪些？」",
-    noApiKey: "請先在設定中配置您的 API Key",
-    allReports: "全部報告",
-    clearChat: "清除對話",
   },
 };

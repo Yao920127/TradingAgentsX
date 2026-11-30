@@ -36,7 +36,6 @@ import {
   TrendingUp,
   FileText,
   Download,
-  MessageCircle,
   X,
 } from "lucide-react";
 import {
@@ -1091,16 +1090,6 @@ export default function HistoryPage() {
                                   PDF
                                 </>
                               )}
-                            </Button>
-                            
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              className="col-span-2 w-full gap-2 text-deep-green dark:text-pale-green border-border hover:bg-secondary "
-                              onClick={() => router.push(`/history/chat?ticker=${report.ticker}&date=${report.analysis_date}&market=${report.market_type}`)}
-                            >
-                              <MessageCircle className="h-4 w-4" />
-                              {t.chat?.title || "Report Chat"} — {t.chat?.allReports || "All Reports"}
                             </Button>
                             
                             <Button
