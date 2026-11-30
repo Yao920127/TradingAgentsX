@@ -11,10 +11,6 @@
     "backend/app/main.py": {
       "name": "主伺服器組裝",
       "description": "組裝主伺服器：掛上所有接口、加安全標頭、在記錄中遮蔽金鑰（限流已移到獨立模組）。"
-    },
-    "backend/test_chat.py": {
-      "name": "報告聊天手動測試",
-      "description": "手動呼叫 AI 模型，確認報告聊天功能能連得上。"
     }
   },
   "routes": {

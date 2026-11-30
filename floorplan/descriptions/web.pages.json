@@ -16,10 +16,6 @@
       "name": "全站樣式",
       "description": "整個網站共用的顏色、字型、深淺色主題與動畫樣式。"
     },
-    "frontend/app/history/chat/page.tsx": {
-      "name": "歷史報告聊天頁",
-      "description": "挑選一份已存的報告，用自己的 AI 金鑰針對內容提問。"
-    },
     "frontend/app/history/page.tsx": {
       "name": "歷史報告頁",
       "description": "瀏覽、搜尋、刪除存過的報告，並與雲端同步。"

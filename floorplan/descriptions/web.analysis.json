@@ -32,10 +32,6 @@
       "name": "股價走勢圖",
       "description": "畫出分析期間的股價走勢與漲跌幅等統計。"
     },
-    "frontend/components/analysis/ReportChat.tsx": {
-      "name": "報告問答",
-      "description": "在結果頁直接針對這份報告問 AI 問題。"
-    },
     "frontend/components/analysis/TickerCombobox.tsx": {
       "name": "股票代號輸入框",
       "description": "輸入時跳出符合的股票代號與公司名稱供選擇。"

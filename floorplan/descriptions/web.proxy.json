@@ -12,10 +12,6 @@
       "name": "轉交登入碼",
       "description": "把 Google 登入碼轉給主伺服器換成登入通行證。"
     },
-    "frontend/app/api/chat/route.ts": {
-      "name": "轉交報告聊天",
-      "description": "把報告聊天的問題轉給主伺服器。"
-    },
     "frontend/app/api/config/route.ts": {
       "name": "網站公開設定",
       "description": "在網站執行時提供主伺服器位址與 Google 登入編號等公開設定。"
@@ -49,10 +45,6 @@
     "POST /api/auth/google/token": {
       "name": "換取登入通行證",
       "description": "網站拿到 Google 登入碼後送來這裡，換成網站使用的登入通行證。"
-    },
-    "POST /api/chat": {
-      "name": "和報告聊天",
-      "description": "用使用者自己的 AI 金鑰，回答關於這份分析報告的問題。"
     },
     "GET /api/config": {
       "name": "可選的分析設定",

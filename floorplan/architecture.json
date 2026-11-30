@@ -45,7 +45,7 @@
       "parent": "web",
       "label": "網站內建轉接站",
       "kind": "feature",
-      "summary": "網站自己的小型後台：把請求轉給主伺服器、處理 Google 登入與報告聊天。",
+      "summary": "網站自己的小型後台：把請求轉給主伺服器、處理 Google 登入。",
       "paths": [
         "frontend/app/api"
       ]
@@ -143,7 +143,7 @@
       "parent": "api",
       "label": "伺服器工作",
       "kind": "feature",
-      "summary": "實際做事的地方：跑分析、排隊管理、產生 PDF、報告聊天、驗證金鑰、查股價。",
+      "summary": "實際做事的地方：跑分析、排隊管理、產生 PDF、驗證金鑰、查股價。",
       "paths": [
         "backend/app/services"
       ]
