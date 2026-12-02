@@ -405,8 +405,8 @@ class TradingService:
         """Get list of available OpenAI LLM models"""
         return [
             # OpenAI
-            "gpt-6-astra",
-            "gpt-6.1-sol",
+            "gpt-6.2-astra",
+            "gpt-6.2-sol",
             "gpt-6.1-terra",
             "gpt-6-luna",
             # Anthropic (Official model IDs)
@@ -416,6 +416,7 @@ class TradingService:
             "claude-haiku-5-5",
             # Google
             "gemini-4-carbon",
+            "gemini-4-neon",
             "gemini-4-argon",
             "gemini-4-hydrogen",
             # Grok

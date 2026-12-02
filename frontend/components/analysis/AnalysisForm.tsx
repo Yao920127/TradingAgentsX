@@ -566,16 +566,16 @@ export function AnalysisForm({ onSubmit, loading = false }: AnalysisFormProps) {
                         <SelectContent>
 
                           {/* OpenAI */}
-                          <SelectItem value="gpt-6-astra">
+                          <SelectItem value="gpt-6.2-astra">
                             <div className="flex items-center gap-2">
                               <Image src="/logos/openai.svg" alt="OpenAI" width={16} height={16} className="shrink-0 dark:invert" />
-                              <span>GPT-6 Astra</span>
+                              <span>GPT-6.2 Astra</span>
                             </div>
                           </SelectItem>
-                          <SelectItem value="gpt-6.1-sol">
+                          <SelectItem value="gpt-6.2-sol">
                             <div className="flex items-center gap-2">
                               <Image src="/logos/openai.svg" alt="OpenAI" width={16} height={16} className="shrink-0 dark:invert" />
-                              <span>GPT-6.1 Sol</span>
+                              <span>GPT-6.2 Sol</span>
                             </div>
                           </SelectItem>
                           <SelectItem value="gpt-6.1-terra">
@@ -622,6 +622,12 @@ export function AnalysisForm({ onSubmit, loading = false }: AnalysisFormProps) {
                             <div className="flex items-center gap-2">
                               <Image src="/logos/gemini-color.svg" alt="Gemini" width={16} height={16} className="shrink-0" />
                               <span>Gemini 4 Carbon</span>
+                            </div>
+                          </SelectItem>
+                          <SelectItem value="gemini-4-neon">
+                            <div className="flex items-center gap-2">
+                              <Image src="/logos/gemini-color.svg" alt="Gemini" width={16} height={16} className="shrink-0" />
+                              <span>Gemini 4 Neon</span>
                             </div>
                           </SelectItem>
                           <SelectItem value="gemini-4-argon">
@@ -755,16 +761,16 @@ export function AnalysisForm({ onSubmit, loading = false }: AnalysisFormProps) {
                         <SelectContent>
                           
                           {/* OpenAI */}
-                          <SelectItem value="gpt-6-astra">
+                          <SelectItem value="gpt-6.2-astra">
                             <div className="flex items-center gap-2">
                               <Image src="/logos/openai.svg" alt="OpenAI" width={16} height={16} className="shrink-0 dark:invert" />
-                              <span>GPT-6 Astra</span>
+                              <span>GPT-6.2 Astra</span>
                             </div>
                           </SelectItem>
-                          <SelectItem value="gpt-6.1-sol">
+                          <SelectItem value="gpt-6.2-sol">
                             <div className="flex items-center gap-2">
                               <Image src="/logos/openai.svg" alt="OpenAI" width={16} height={16} className="shrink-0 dark:invert" />
-                              <span>GPT-6.1 Sol</span>
+                              <span>GPT-6.2 Sol</span>
                             </div>
                           </SelectItem>
                           <SelectItem value="gpt-6.1-terra">
@@ -811,6 +817,12 @@ export function AnalysisForm({ onSubmit, loading = false }: AnalysisFormProps) {
                             <div className="flex items-center gap-2">
                               <Image src="/logos/gemini-color.svg" alt="Gemini" width={16} height={16} className="shrink-0" />
                               <span>Gemini 4 Carbon</span>
+                            </div>
+                          </SelectItem>
+                          <SelectItem value="gemini-4-neon">
+                            <div className="flex items-center gap-2">
+                              <Image src="/logos/gemini-color.svg" alt="Gemini" width={16} height={16} className="shrink-0" />
+                              <span>Gemini 4 Neon</span>
                             </div>
                           </SelectItem>
                           <SelectItem value="gemini-4-argon">

@@ -80,12 +80,13 @@ const MODEL_DISPLAY_NAMES: Record<string, string> = {
 
   // Google Gemini
   "gemini-4-carbon": "Gemini 4 Carbon",
+  "gemini-4-neon": "Gemini 4 Neon",
   "gemini-4-argon": "Gemini 4 Argon",
   "gemini-4-hydrogen": "Gemini 4 Hydrogen",
   
   // OpenAI
-  "gpt-6-astra": "GPT-6 Astra",
-  "gpt-6.1-sol": "GPT-6.1 Sol",
+  "gpt-6.2-astra": "GPT-6.2 Astra",
+  "gpt-6.2-sol": "GPT-6.2 Sol",
   "gpt-6.1-terra": "GPT-6.1 Terra",
   "gpt-6-luna": "GPT-6 Luna",
 

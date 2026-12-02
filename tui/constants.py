@@ -65,10 +65,10 @@ LLM_PROVIDERS = [
 # {供應商: [(顯示名稱, 模型 ID), ...]}
 MODEL_OPTIONS = {
     "OpenAI": [
-        ("GPT-6 Astra", "gpt-6-astra"),
-        ("GPT-6 Astra-mini", "gpt-6.1-sol"),
+        ("GPT-6.2 Astra", "gpt-6.2-astra"),
+        ("GPT-6.2 Sol", "gpt-6.2-sol"),
         ("GPT-6.1 Terra", "gpt-6.1-terra"),
-        ("GPT-6 Astra-nano", "gpt-6-luna"),
+        ("GPT-6 Luna", "gpt-6-luna"),
     ],
     "Anthropic": [
         ("Claude Fable 5.2", "claude-fable-5-2"),
@@ -78,6 +78,7 @@ MODEL_OPTIONS = {
     ],
     "Google": [
         ("Gemini 4 Carbon", "gemini-4-carbon"),
+        ("Gemini 4 Neon", "gemini-4-neon"),
         ("Gemini 4 Argon", "gemini-4-argon"),
         ("Gemini 4 Hydrogen", "gemini-4-hydrogen"),
     ],

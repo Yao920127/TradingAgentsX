@@ -67,7 +67,7 @@ def test_opencode_v2_falls_back_to_session_v2_model(md, tmp_path):
 
 def test_codex_uses_own_thread_not_newest_file(md, tmp_path):
     _codex(tmp_path, "aaa-111", "gpt-6-luna")
-    _codex(tmp_path, "bbb-222", "gpt-6-astra")
+    _codex(tmp_path, "bbb-222", "gpt-6.2-astra")
     assert md.detect_runtime_model(tmp_path, {"CODEX_THREAD_ID": "aaa-111"}) == "gpt-6-luna"
 
 
