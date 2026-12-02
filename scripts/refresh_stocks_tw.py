@@ -41,6 +41,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 from _json_rows import write_rows
@@ -57,18 +58,25 @@ def fetch_json(url: str) -> list[dict]:
     # the chain itself is valid -- curl's TLS stack accepts it. Shell out to
     # curl (still doing real certificate verification, no -k/--insecure)
     # rather than disabling verification in requests.
+    # TPEx is slow / sometimes unreachable from overseas CI runners (curl
+    # exit 28 = timeout), so retry transient failures with a short backoff.
     result = subprocess.run(
-        ["curl", "-sS", "--fail", "--max-time", "30", url],
+        [
+            "curl", "-sS", "--fail",
+            "--connect-timeout", "20",
+            "--max-time", "60",
+            "--retry", "4",
+            "--retry-delay", "10",
+            "--retry-all-errors",
+            url,
+        ],
         capture_output=True,
         check=True,
     )
     return json.loads(result.stdout)
 
 
-def load_live_registry() -> dict[str, tuple[str, str, str]]:
-    """stock_id -> (zh_name, en_abbr, market)"""
-    registry: dict[str, tuple[str, str, str]] = {}
-
+def _load_twse(registry: dict[str, tuple[str, str, str]]) -> None:
     for row in fetch_json(TWSE_LISTED_URL):
         stock_id = row.get("公司代號", "").strip()
         if not stock_id:
@@ -79,6 +87,8 @@ def load_live_registry() -> dict[str, tuple[str, str, str]]:
             "twse",
         )
 
+
+def _load_tpex(registry: dict[str, tuple[str, str, str]]) -> None:
     for row in fetch_json(TPEX_LISTED_URL):
         stock_id = row.get("SecuritiesCompanyCode", "").strip()
         if not stock_id:
@@ -88,6 +98,27 @@ def load_live_registry() -> dict[str, tuple[str, str, str]]:
             row.get("Symbol", "").strip(),
             "tpex",
         )
+
+
+def load_live_registry() -> dict[str, tuple[str, str, str]]:
+    """stock_id -> (zh_name, en_abbr, market)
+
+    The script only ever appends, so one source being down just means its new
+    tickers wait for the next run. Warn loudly (GitHub Actions annotation) and
+    carry on; fail only when every source is unreachable.
+    """
+    registry: dict[str, tuple[str, str, str]] = {}
+    failures: list[str] = []
+
+    for name, loader in (("TWSE", _load_twse), ("TPEx", _load_tpex)):
+        try:
+            loader(registry)
+        except (subprocess.CalledProcessError, json.JSONDecodeError) as exc:
+            failures.append(name)
+            print(f"::warning::{name} registry fetch failed, skipping: {exc}", file=sys.stderr)
+
+    if len(failures) == 2:
+        raise SystemExit("Both TWSE and TPEx registry fetches failed")
 
     return registry
 
