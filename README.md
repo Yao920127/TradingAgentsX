@@ -679,7 +679,7 @@ docker compose down -v
 
 查看完整的 PDF 分析報告範例：
 
-📥 **[AVGO 博通公司分析報告 (2026-03-21)](report/zh_tw/AVGO_Report_2026-03-21.pdf)**
+📥 **[AVGO 博通公司分析報告 (2026-11-25)](report/zh_tw/AVGO_Report_2026-11-25.pdf)**
 
 ---
 
