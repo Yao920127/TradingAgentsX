@@ -615,6 +615,40 @@ export const en = {
       empty: "Not generated",
     },
 
+    // Flow-style report layout: stage headings, hand-off arrows, card actions
+    flow: {
+      stageAnalysts: "① Evidence · Four Analysts",
+      stageDebate: "② Bull vs. Bear",
+      stageTrader: "③ Trader Proposal",
+      stageRisk: "④ Risk Panel",
+      arrowToDebate: "Four reports go to the research team for debate",
+      arrowToJudge: "Both sides have spoken; the Research Manager rules",
+      arrowToTrader: "Investment plan goes to the Trader",
+      arrowToRisk: "Trade proposal goes to the risk team for review",
+      arrowToRiskJudge: "All three stances heard; the Risk Manager rules",
+      finalCall: "Final Call",
+      viewFinal: "Read full decision",
+      judgeBadge: "⚖ Ruling",
+      coreArguments: "Key arguments",
+      readFull: "Read full argument →",
+      readFullVerdict: "Read full ruling →",
+      close: "Close",
+      tags: {
+        market: "Technical",
+        social: "Social",
+        news: "News",
+        fundamentals: "Fundamentals",
+        bull: "BULL",
+        bear: "BEAR",
+        research_manager: "Research Mgr",
+        trader: "TRADER",
+        risky: "Aggressive",
+        neutral: "Neutral",
+        safe: "Conservative",
+        risk_manager: "Risk Mgr",
+      },
+    },
+
     // Short role labels used on the debate cards
     roles: {
       bull: "Bull Researcher",

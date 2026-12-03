@@ -1,23 +1,31 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { PriceChart } from "@/components/analysis/PriceChart";
-import { VerdictBanner } from "@/components/analysis/VerdictBanner";
-import { DebateCard, type DebateTone } from "@/components/analysis/DebateCard";
-import { FullReport, type FullReportSection } from "@/components/analysis/FullReport";
+import { ReportDrawer } from "@/components/analysis/ReportDrawer";
+import type { AgentKey } from "@/components/analysis/flow/agent-colors";
+import {
+  AgentCard,
+  AnalystCard,
+  FlowArrow,
+  RulingCard,
+  type FlowEntry,
+} from "@/components/analysis/flow/FlowParts";
 import { Button } from "@/components/ui/button";
 import { lookupStockName, type MarketType } from "@/lib/stock-search";
 import type { AnalysisResponse, LiveMarketType } from "@/lib/types";
 import { PdfPreviewModal } from "@/components/analysis/PdfPreviewModal";
 import { usePdfPreview } from "@/hooks/usePdfPreview";
 import { ChevronLeft, FileText, Play } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { digestReport, summarize } from "@/lib/report-summary";
 import {
-  extractConfidence,
   extractDecisionFromResult,
   extractLastDebateRound,
   getModelDisplayName,
+  type DecisionSignal,
 } from "@/lib/report-utils";
 
 /** Read a dot-separated path out of the reports object. */
@@ -36,13 +44,30 @@ const getNestedValue = (obj: unknown, path: string): unknown =>
 const asContent = (value: unknown): string | null =>
   typeof value === "string" && value.trim().length > 0 ? value : null;
 
-/** The four analyst reports, used for the "N analysts" count in the banner. */
-const ANALYST_REPORT_KEYS = [
-  "market_report",
-  "sentiment_report",
-  "news_report",
-  "fundamentals_report",
-] as const;
+/** Banner colours for the final call. Buy/sell/hold keep green/red/amber. */
+const SIGNAL_THEME: Record<DecisionSignal, { panel: string; text: string }> = {
+  buy: { panel: "border-emerald-500/30 bg-emerald-500/10", text: "text-emerald-600 dark:text-emerald-400" },
+  sell: { panel: "border-red-500/30 bg-red-500/10", text: "text-red-600 dark:text-red-400" },
+  hold: { panel: "border-amber-500/30 bg-amber-500/10", text: "text-amber-600 dark:text-amber-400" },
+  unknown: { panel: "border-border bg-muted/40", text: "text-muted-foreground" },
+};
+
+const BANNER_SUMMARY_LENGTH = 120;
+
+/** Column count by number of cards, so a missing agent doesn't leave a gap. */
+const MD_COLUMNS: Record<number, string> = { 1: "", 2: "md:grid-cols-2", 3: "md:grid-cols-3" };
+
+interface Stage {
+  key: string;
+  /** Hand-off note shown on the arrow leading into this stage. */
+  arrowIn?: string;
+  node: ReactNode;
+}
+
+interface OpenReport {
+  title: string;
+  content: string;
+}
 
 interface ResultsViewProps {
   analysisResult: AnalysisResponse;
@@ -56,6 +81,7 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
   const pdf = usePdfPreview(analysisResult);
   const { t, locale } = useLanguage();
   const [companyName, setCompanyName] = useState<string | null>(null);
+  const [openReport, setOpenReport] = useState<OpenReport | null>(null);
 
   // Resolve the full company name for the analyzed ticker (localized).
   useEffect(() => {
@@ -75,79 +101,143 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
   }, [analysisResult.ticker, analysisResult.market_type, marketType, locale]);
 
   const reports = analysisResult.reports;
+  const decision = useMemo(() => extractDecisionFromResult(analysisResult), [analysisResult]);
+  const theme = SIGNAL_THEME[decision.signal];
 
-  const decision = useMemo(
-    () => extractDecisionFromResult(analysisResult),
-    [analysisResult],
-  );
-  const confidence = useMemo(
-    () => extractConfidence(analysisResult),
-    [analysisResult],
-  );
-  const analystCount = useMemo(
-    () => ANALYST_REPORT_KEYS.filter((key) => asContent(reports?.[key])).length,
-    [reports],
-  );
+  const finalDecision = asContent(reports?.final_trade_decision);
+  const finalSummary = finalDecision ? summarize(finalDecision, BANNER_SUMMARY_LENGTH) : "";
 
-  // Bull/bear and risk debates: every participant shown at once, side by side,
-  // with the manager's verdict as the last column of the row it arbitrates.
-  const researchDebate = useMemo(() => {
-    const entries: { tone: DebateTone; title: string; content: string }[] = [];
-    const add = (tone: DebateTone, title: string, path: string, isHistory = true) => {
-      const content = asContent(getNestedValue(reports, path));
+  // One entry per agent that actually produced a report, grouped by pipeline stage.
+  const entries = useMemo(() => {
+    const labels = t.results.analysts;
+    const tags = t.results.flow.tags;
+    const entry = (
+      key: AgentKey,
+      label: string,
+      path: string,
+      isHistory = false,
+    ): FlowEntry | null => {
+      const raw = asContent(getNestedValue(reports, path));
+      if (!raw) return null;
       // Debate histories accumulate every round; only the last one is worth showing.
-      // Judge decisions are written once, so they are used as-is.
-      if (content) {
-        entries.push({ tone, title, content: isHistory ? extractLastDebateRound(content) : content });
-      }
+      const content = isHistory ? extractLastDebateRound(raw) : raw;
+      return { key, label, tag: tags[key], content, ...digestReport(content) };
     };
-    add("bull", t.results.roles.bull, "investment_debate_state.bull_history");
-    add("bear", t.results.roles.bear, "investment_debate_state.bear_history");
-    add(
-      "investmentPlan",
-      t.results.reportSections.investmentPlan,
-      "investment_debate_state.judge_decision",
-      false,
-    );
-    return entries;
+    const present = (list: (FlowEntry | null)[]) => list.filter((e): e is FlowEntry => e !== null);
+
+    return {
+      analysts: present([
+        entry("market", labels.market, "market_report"),
+        entry("social", labels.social, "sentiment_report"),
+        entry("news", labels.news, "news_report"),
+        entry("fundamentals", labels.fundamentals, "fundamentals_report"),
+      ]),
+      debate: present([
+        entry("bull", labels.bull, "investment_debate_state.bull_history", true),
+        entry("bear", labels.bear, "investment_debate_state.bear_history", true),
+      ]),
+      researchManager: entry("research_manager", labels.research_manager, "investment_debate_state.judge_decision"),
+      trader: entry("trader", labels.trader, "trader_investment_plan"),
+      risk: present([
+        entry("risky", labels.risky, "risk_debate_state.risky_history", true),
+        entry("neutral", labels.neutral, "risk_debate_state.neutral_history", true),
+        entry("safe", labels.safe, "risk_debate_state.safe_history", true),
+      ]),
+      riskManager: entry("risk_manager", labels.risk_manager, "risk_debate_state.judge_decision"),
+    };
   }, [reports, t]);
 
-  const riskDebate = useMemo(() => {
-    const entries: { tone: DebateTone; title: string; content: string }[] = [];
-    const add = (tone: DebateTone, title: string, path: string, isHistory = true) => {
-      const content = asContent(getNestedValue(reports, path));
-      if (content) {
-        entries.push({ tone, title, content: isHistory ? extractLastDebateRound(content) : content });
-      }
-    };
-    add("aggressive", t.results.roles.aggressive, "risk_debate_state.risky_history");
-    add("conservative", t.results.roles.conservative, "risk_debate_state.safe_history");
-    add("neutral", t.results.roles.neutral, "risk_debate_state.neutral_history");
-    add(
-      "riskDecision",
-      t.results.reportSections.riskDecision,
-      "risk_debate_state.judge_decision",
-      false,
-    );
-    return entries;
-  }, [reports, t]);
+  const handleOpen = useCallback((e: FlowEntry) => setOpenReport({ title: e.label, content: e.content }), []);
+  const closeReport = useCallback(() => setOpenReport(null), []);
 
-  // Long-form reports, stacked in one scrollable column with a jump-nav.
-  const fullReportSections = useMemo<FullReportSection[]>(() => {
-    const labels = t.results.reportSections;
-    const candidates: { id: string; label: string; path: string }[] = [
-      { id: "report-fundamental", label: labels.fundamental, path: "fundamentals_report" },
-      { id: "report-technical", label: labels.technical, path: "market_report" },
-      { id: "report-news", label: labels.news, path: "news_report" },
-      { id: "report-social", label: labels.social, path: "sentiment_report" },
-      { id: "report-trader", label: labels.trader, path: "trader_investment_plan" },
-    ];
+  const flow = t.results.flow;
+  const stages: Stage[] = [];
 
-    return candidates.flatMap(({ id, label, path }) => {
-      const content = asContent(getNestedValue(reports, path));
-      return content ? [{ id, label, content }] : [];
+  if (entries.analysts.length > 0) {
+    stages.push({
+      key: "analysts",
+      node: (
+        <section>
+          <h2 className="mb-3 text-sm font-medium text-muted-foreground">{flow.stageAnalysts}</h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {entries.analysts.map((e) => (
+              <AnalystCard key={e.key} entry={e} onOpen={handleOpen} />
+            ))}
+          </div>
+        </section>
+      ),
     });
-  }, [reports, t]);
+  }
+
+  if (entries.debate.length > 0 || entries.researchManager) {
+    stages.push({
+      key: "debate",
+      arrowIn: flow.arrowToDebate,
+      node: (
+        <section>
+          <h2 className="mb-3 text-sm font-medium text-muted-foreground">{flow.stageDebate}</h2>
+          {entries.debate.length > 0 && (
+            <div className={cn("relative grid gap-4", MD_COLUMNS[entries.debate.length])}>
+              {entries.debate.map((e) => (
+                <AgentCard key={e.key} entry={e} onOpen={handleOpen} />
+              ))}
+              {entries.debate.length === 2 && (
+                <span className="absolute left-1/2 top-1/2 hidden h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background text-xs font-black md:flex">
+                  VS
+                </span>
+              )}
+            </div>
+          )}
+          {entries.researchManager && (
+            <>
+              {entries.debate.length > 0 && <FlowArrow compact label={flow.arrowToJudge} />}
+              <RulingCard entry={entries.researchManager} onOpen={handleOpen} />
+            </>
+          )}
+        </section>
+      ),
+    });
+  }
+
+  if (entries.trader) {
+    stages.push({
+      key: "trader",
+      arrowIn: flow.arrowToTrader,
+      node: (
+        <section>
+          <h2 className="mb-3 text-sm font-medium text-muted-foreground">{flow.stageTrader}</h2>
+          <div className="mx-auto max-w-2xl">
+            <AgentCard entry={entries.trader} onOpen={handleOpen} />
+          </div>
+        </section>
+      ),
+    });
+  }
+
+  if (entries.risk.length > 0 || entries.riskManager) {
+    stages.push({
+      key: "risk",
+      arrowIn: flow.arrowToRisk,
+      node: (
+        <section>
+          <h2 className="mb-3 text-sm font-medium text-muted-foreground">{flow.stageRisk}</h2>
+          {entries.risk.length > 0 && (
+            <div className={cn("grid gap-4", MD_COLUMNS[entries.risk.length])}>
+              {entries.risk.map((e) => (
+                <AgentCard key={e.key} entry={e} onOpen={handleOpen} />
+              ))}
+            </div>
+          )}
+          {entries.riskManager && (
+            <>
+              {entries.risk.length > 0 && <FlowArrow compact label={flow.arrowToRiskJudge} />}
+              <RulingCard entry={entries.riskManager} onOpen={handleOpen} />
+            </>
+          )}
+        </section>
+      ),
+    });
+  }
 
   const marketLabels: Record<string, string> = {
     us: `🇺🇸 ${t.form.usMarket}`,
@@ -162,28 +252,28 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
     getModelDisplayName(analysisResult.quick_think_llm),
   ].filter(Boolean) as string[];
 
-  const hasDebates = researchDebate.length > 0 || riskDebate.length > 0;
-
   return (
     <div className="min-h-screen ">
       <div className="container mx-auto px-4 py-8 md:py-12">
-        <div className="mx-auto max-w-7xl space-y-6 md:space-y-8">
+        <div className="mx-auto max-w-6xl space-y-8 md:space-y-12">
           {banner}
+
           {/* Header */}
-          <div className="relative flex flex-col gap-4 animate-fade-in md:flex-row md:items-center md:justify-between">
-            <div className="absolute inset-0 gradient-bg-radial opacity-30 -z-10 rounded-lg" />
+          <header className="flex flex-col gap-4 animate-fade-in md:flex-row md:items-end md:justify-between">
             <div className="min-w-0">
-              <h1 className="mb-2 text-3xl font-bold gradient-text-primary sm:text-4xl">
-                {companyName ?? analysisResult.ticker} {t.results.detailedResults}
-              </h1>
-              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground ">
-                <span className="font-mono font-medium text-foreground/70">
-                  {analysisResult.ticker}
-                </span>
+              <h1 className="text-3xl font-bold sm:text-4xl">{companyName ?? analysisResult.ticker}</h1>
+              <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+                <span className="font-mono font-medium text-foreground/70">{analysisResult.ticker}</span>
                 <span>·</span>
                 <span>
                   {t.results.analysisDate}：{analysisResult.analysis_date}
                 </span>
+                {marketLabel && (
+                  <>
+                    <span>·</span>
+                    <span>{marketLabel}</span>
+                  </>
+                )}
                 {models.length > 0 && (
                   <>
                     <span>·</span>
@@ -193,19 +283,11 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-2">
-              <Button
-                variant="outline"
-                onClick={() => router.push("/history")}
-                className="gap-2 hover-lift"
-              >
+              <Button variant="outline" onClick={() => router.push("/history")} className="gap-2 hover-lift">
                 <ChevronLeft className="h-4 w-4" />
                 {t.results.backToReports}
               </Button>
-              <Button
-                variant="outline"
-                onClick={() => router.push("/analysis")}
-                className="gap-2 hover-lift"
-              >
+              <Button variant="outline" onClick={() => router.push("/analysis")} className="gap-2 hover-lift">
                 <Play className="h-4 w-4" />
                 {t.results.startAnalysis}
               </Button>
@@ -219,17 +301,29 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
                 {t.results.pdfPreview}
               </Button>
             </div>
-          </div>
+          </header>
 
           {/* Final call */}
-          <VerdictBanner
-            action={decision.action}
-            signal={decision.signal}
-            confidence={confidence}
-            analystCount={analystCount}
-            periodChange={analysisResult.price_stats?.growth_rate ?? null}
-            marketLabel={marketLabel}
-          />
+          <section className={cn("flex flex-wrap items-center gap-6 rounded-3xl border p-6", theme.panel)}>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs text-muted-foreground">{flow.finalCall}</p>
+              <p className={cn("text-5xl font-black", theme.text)}>
+                {decision.action || t.results.verdict.undecided}
+              </p>
+              {finalSummary && (
+                <p className="mt-2 max-w-2xl text-sm text-foreground/80">{finalSummary}</p>
+              )}
+            </div>
+            {finalDecision && (
+              <button
+                type="button"
+                onClick={() => setOpenReport({ title: flow.finalCall, content: finalDecision })}
+                className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium hover:bg-muted"
+              >
+                {flow.viewFinal}
+              </button>
+            )}
+          </section>
 
           {/* Price chart — shown once, instead of repeated per analyst */}
           {analysisResult.price_data && analysisResult.price_stats && (
@@ -241,48 +335,28 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
             />
           )}
 
-          {/* Debates: all participants visible at the same time */}
-          {researchDebate.length > 0 && (
-            <section className="space-y-3">
-              <h2 className="text-sm font-medium text-muted-foreground">
-                {t.results.sections.bullBearDebate}
-              </h2>
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {researchDebate.map((entry) => (
-                  <DebateCard key={entry.tone} {...entry} />
-                ))}
-              </div>
-            </section>
-          )}
-
-          {riskDebate.length > 0 && (
-            <section className="space-y-3">
-              <h2 className="text-sm font-medium text-muted-foreground">
-                {t.results.sections.riskDebate}
-              </h2>
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-                {riskDebate.map((entry) => (
-                  <DebateCard key={entry.tone} {...entry} />
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* Long-form reports, stacked on the same page */}
-          <FullReport sections={fullReportSections} />
-
-          {!hasDebates && fullReportSections.length === 0 && (
+          {/* The pipeline, stage by stage, joined by hand-off arrows */}
+          {stages.length > 0 ? (
+            <div className="flex flex-col">
+              {stages.map((stage, index) => (
+                <Fragment key={stage.key}>
+                  {index > 0 && <FlowArrow label={stage.arrowIn} />}
+                  {stage.node}
+                </Fragment>
+              ))}
+            </div>
+          ) : (
             <div className="rounded-2xl border border-border bg-card py-12 text-center">
-              <p className="text-muted-foreground ">
-                {t.results.noReportGenerated}
-              </p>
-              <p className="mt-2 text-sm text-muted-foreground ">
-                {t.results.notSelectedOrNoReport}
-              </p>
+              <p className="text-muted-foreground ">{t.results.noReportGenerated}</p>
+              <p className="mt-2 text-sm text-muted-foreground ">{t.results.notSelectedOrNoReport}</p>
             </div>
           )}
         </div>
       </div>
+
+      {openReport && (
+        <ReportDrawer title={openReport.title} content={openReport.content} onClose={closeReport} />
+      )}
       <PdfPreviewModal {...pdf.modal} />
     </div>
   );

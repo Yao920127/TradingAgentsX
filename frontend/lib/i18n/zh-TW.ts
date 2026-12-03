@@ -473,6 +473,40 @@ export const zhTW = {
       empty: "未產生",
     },
 
+    // Flow-style report layout: stage headings, hand-off arrows, card actions
+    flow: {
+      stageAnalysts: "① 事實基礎 · 四位分析師",
+      stageDebate: "② 多空對決",
+      stageTrader: "③ 交易員提案",
+      stageRisk: "④ 風險三方會審",
+      arrowToDebate: "四份報告交給研究團隊辯論",
+      arrowToJudge: "多空雙方陳述完畢，交由研究經理裁決",
+      arrowToTrader: "投資計畫交給交易員",
+      arrowToRisk: "交易提案送交風險團隊檢驗",
+      arrowToRiskJudge: "三方立場陳述完畢，交由風險經理裁決",
+      finalCall: "最終裁決",
+      viewFinal: "看決策全文",
+      judgeBadge: "⚖ 裁決",
+      coreArguments: "核心論點",
+      readFull: "閱讀完整論述 →",
+      readFullVerdict: "閱讀完整裁決 →",
+      close: "關閉",
+      tags: {
+        market: "技術面",
+        social: "社群",
+        news: "新聞",
+        fundamentals: "基本面",
+        bull: "BULL 多方",
+        bear: "BEAR 空方",
+        research_manager: "研究經理",
+        trader: "TRADER 交易員",
+        risky: "激進",
+        neutral: "中立",
+        safe: "保守",
+        risk_manager: "風險經理",
+      },
+    },
+
     // Short role labels used on the debate cards
     roles: {
       bull: "多方研究員",
