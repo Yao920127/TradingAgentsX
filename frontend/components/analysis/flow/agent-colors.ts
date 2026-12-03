@@ -10,6 +10,7 @@ export type AgentKey =
   | "social"
   | "news"
   | "fundamentals"
+  | "summarizer"
   | "bull"
   | "bear"
   | "research_manager"
@@ -24,6 +25,7 @@ export const AGENT_COLOR: Record<AgentKey, string> = {
   social: "#ec4899", // pink
   news: "#14b8a6", // teal
   fundamentals: "#4f46e5", // indigo
+  summarizer: "#115e59", // deep teal
   bull: "#2563eb", // blue
   bear: "#c026d3", // magenta
   research_manager: "#7e22ce", // purple

@@ -132,6 +132,7 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
         entry("news", labels.news, "news_report"),
         entry("fundamentals", labels.fundamentals, "fundamentals_report"),
       ]),
+      summary: entry("summarizer", labels.summarizer, "analyst_summary"),
       debate: present([
         entry("bull", labels.bull, "investment_debate_state.bull_history", true),
         entry("bear", labels.bear, "investment_debate_state.bear_history", true),
@@ -169,10 +170,25 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
     });
   }
 
+  if (entries.summary) {
+    stages.push({
+      key: "summary",
+      arrowIn: flow.arrowToSummary,
+      node: (
+        <section>
+          <h2 className="mb-3 text-sm font-medium text-muted-foreground">{flow.stageSummary}</h2>
+          <div className="mx-auto max-w-2xl">
+            <AgentCard entry={entries.summary} onOpen={handleOpen} />
+          </div>
+        </section>
+      ),
+    });
+  }
+
   if (entries.debate.length > 0 || entries.researchManager) {
     stages.push({
       key: "debate",
-      arrowIn: flow.arrowToDebate,
+      arrowIn: entries.summary ? flow.arrowSummaryToDebate : flow.arrowToDebate,
       node: (
         <section>
           <h2 className="mb-3 text-sm font-medium text-muted-foreground">{flow.stageDebate}</h2>

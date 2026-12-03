@@ -245,6 +245,7 @@ class TradingService:
                     "sentiment_report": final_state.get("sentiment_report"),
                     "news_report": final_state.get("news_report"),
                     "fundamentals_report": final_state.get("fundamentals_report"),
+                    "analyst_summary": final_state.get("analyst_summary"),
                     "investment_plan": final_state.get("investment_plan"),
                     "trader_investment_plan": final_state.get("trader_investment_plan"),
                     "final_trade_decision": final_state.get("final_trade_decision"),

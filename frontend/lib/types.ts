@@ -86,6 +86,7 @@ export interface Reports {
   sentiment_report?: string;
   news_report?: string;
   fundamentals_report?: string;
+  analyst_summary?: string;
   investment_plan?: string;
   trader_investment_plan?: string;
   final_trade_decision?: string;
