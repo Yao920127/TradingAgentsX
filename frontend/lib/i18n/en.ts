@@ -680,7 +680,7 @@ export const en = {
       social: "Social Media Analyst",
       socialDesc: "Social sentiment and market atmosphere",
       summarizer: "Report Summarizer",
-      summarizerDesc: "Condenses the four analyst reports into one summary",
+      summarizerDesc: "Condenses the four analyst reports into a short summary, keeping key figures verbatim, then hands it to the debate agents to cut token use",
       news: "News Analyst",
       newsDesc: "News events and impact analysis",
       fundamentals: "Fundamentals Analyst",

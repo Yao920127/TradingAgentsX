@@ -542,7 +542,7 @@ export const zhTW = {
       fundamentals: "基本面分析師",
       fundamentalsDesc: "財務數據與基本面分析",
       summarizer: "報告總結分析師",
-      summarizerDesc: "壓縮四份分析師報告為精簡摘要",
+      summarizerDesc: "把四份分析師報告壓縮成精簡摘要，逐字保留關鍵數據與價位，再分送給辯論代理，減少 token 用量",
       bull: "看漲研究員",
       bullDesc: "看漲觀點與投資論據",
       bear: "看跌研究員",

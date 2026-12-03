@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { PriceChart } from "@/components/analysis/PriceChart";
 import { ReportDrawer } from "@/components/analysis/ReportDrawer";
-import type { AgentKey } from "@/components/analysis/flow/agent-colors";
+import { AGENT_COLOR, tint, type AgentKey } from "@/components/analysis/flow/agent-colors";
 import {
   AgentCard,
   AnalystCard,
@@ -170,15 +170,38 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
     });
   }
 
-  if (entries.summary) {
+  if (entries.analysts.length > 0) {
+    const summary = entries.summary;
+    const colour = AGENT_COLOR.summarizer;
     stages.push({
       key: "summary",
       arrowIn: flow.arrowToSummary,
       node: (
         <section>
           <h2 className="mb-3 text-sm font-medium text-muted-foreground">{flow.stageSummary}</h2>
-          <div className="mx-auto max-w-2xl">
-            <AgentCard entry={entries.summary} onOpen={handleOpen} />
+          <div className="mx-auto max-w-2xl overflow-hidden rounded-2xl border border-border bg-card">
+            <div className="h-1.5" style={{ backgroundColor: colour }} />
+            <div className="p-5">
+              <span
+                className="rounded-full px-2 py-0.5 text-[11px] font-medium"
+                style={{ color: colour, backgroundColor: tint(colour, 12) }}
+              >
+                {flow.tags.summarizer}
+              </span>
+              <h3 className="mt-2 font-semibold">{t.results.analysts.summarizer}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                {t.results.analysts.summarizerDesc}
+              </p>
+              {summary && (
+                <button
+                  type="button"
+                  onClick={() => handleOpen(summary)}
+                  className="mt-3 text-xs font-medium text-muted-foreground hover:text-foreground"
+                >
+                  {flow.readFull}
+                </button>
+              )}
+            </div>
           </div>
         </section>
       ),
@@ -188,7 +211,7 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
   if (entries.debate.length > 0 || entries.researchManager) {
     stages.push({
       key: "debate",
-      arrowIn: entries.summary ? flow.arrowSummaryToDebate : flow.arrowToDebate,
+      arrowIn: flow.arrowSummaryToDebate,
       node: (
         <section>
           <h2 className="mb-3 text-sm font-medium text-muted-foreground">{flow.stageDebate}</h2>
