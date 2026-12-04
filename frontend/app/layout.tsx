@@ -22,31 +22,31 @@ export const metadata: Metadata = {
   description: "由 AI 驅動的多代理 LLM 金融交易框架",
   icons: {
     icon: [
-      { url: "/favicon-v8.png?t=20241220-v8", sizes: "32x32" },
+      { url: "/favicon.png?t=20261205", sizes: "32x32", type: "image/png" },
       {
-        url: "/icon-192-v8.png?t=20241220-v8",
+        url: "/icon-192.png?t=20261205",
         sizes: "192x192",
         type: "image/png",
       },
       {
-        url: "/icon-512-v8.png?t=20241220-v8",
+        url: "/icon-512.png?t=20261205",
         sizes: "512x512",
         type: "image/png",
       },
       {
-        url: "/icon-v8.png?t=20241220-v8",
+        url: "/icon.png?t=20261205",
         sizes: "1024x1024",
         type: "image/png",
       },
     ],
     apple: [
       {
-        url: "/apple-touch-icon-v8.png?t=20241220-v8",
+        url: "/apple-touch-icon.png?t=20261205",
         sizes: "180x180",
         type: "image/png",
       },
     ],
-    shortcut: "/favicon-v8.png?t=20241220-v8",
+    shortcut: "/favicon.png?t=20261205",
   },
   appleWebApp: {
     capable: true,
@@ -101,44 +101,44 @@ export default function RootLayout({
         {/* Precomposed version for iOS Safari Favorites */}
         <link
           rel="apple-touch-icon-precomposed"
-          href="/apple-touch-icon-v8.png?t=20241220-v8"
+          href="/apple-touch-icon.png?t=20261205"
         />
         <link
           rel="apple-touch-icon"
-          href="/apple-touch-icon-v8.png?t=20241220-v8"
+          href="/apple-touch-icon.png?t=20261205"
         />
         <link
           rel="apple-touch-icon"
           sizes="180x180"
-          href="/apple-touch-icon-v8.png?t=20241220-v8"
+          href="/apple-touch-icon.png?t=20261205"
         />
         <link
           rel="apple-touch-icon"
           sizes="152x152"
-          href="/apple-touch-icon-v8.png?t=20241220-v8"
+          href="/apple-touch-icon.png?t=20261205"
         />
         <link
           rel="apple-touch-icon"
           sizes="120x120"
-          href="/apple-touch-icon-v8.png?t=20241220-v8"
+          href="/apple-touch-icon.png?t=20261205"
         />
         <link
           rel="icon"
           type="image/png"
           sizes="32x32"
-          href="/favicon-v8.png?t=20241220-v8"
+          href="/favicon.png?t=20261205"
         />
         <link
           rel="icon"
           type="image/png"
           sizes="192x192"
-          href="/icon-192-v8.png?t=20241220-v8"
+          href="/icon-192.png?t=20261205"
         />
         <link
           rel="icon"
           type="image/png"
           sizes="512x512"
-          href="/icon-512-v8.png?t=20241220-v8"
+          href="/icon-512.png?t=20261205"
         />
       </head>
       <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased`}>

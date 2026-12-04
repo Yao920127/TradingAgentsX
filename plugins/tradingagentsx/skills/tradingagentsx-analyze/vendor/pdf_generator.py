@@ -356,6 +356,22 @@ class PDFGenerator:
             pdf.add_font(self._font_name, 'B', self._font_bold)
         return pdf
 
+    @staticmethod
+    def _release_fonts(pdf: FPDF) -> None:
+        """關閉 PDF 持有的字型檔握把。
+
+        fpdf2 以 lazy 模式開啟 TTF，握把會一直保留到 PDF 物件被回收；
+        暫存 PDF（排版試算）反覆建立時會耗盡檔案描述符
+        （OSError: Too many open files），因此用完要明確釋放。
+        """
+        for font in list(getattr(pdf, 'fonts', {}).values()):
+            ttfont = getattr(font, 'ttfont', None)
+            if ttfont is not None:
+                try:
+                    ttfont.close()
+                except Exception:
+                    pass
+
     def _fn(self) -> str:
         return self._font_name
 
@@ -1128,11 +1144,14 @@ class PDFGenerator:
             for scale in self._COMPACT_SCALES:
                 self._line_scale = scale
                 scratch = self._new_pdf()
-                start_page = scratch.page + 1
-                self._render_analyst_section(scratch, analyst_name, ticker,
-                                             analysis_date, report_content)
-                pages = scratch.page - start_page + 1
-                tail = scratch.get_y() - scratch.t_margin
+                try:
+                    start_page = scratch.page + 1
+                    self._render_analyst_section(scratch, analyst_name, ticker,
+                                                 analysis_date, report_content)
+                    pages = scratch.page - start_page + 1
+                    tail = scratch.get_y() - scratch.t_margin
+                finally:
+                    self._release_fonts(scratch)
                 if pages == 1 or tail >= self._MIN_TAIL_MM:
                     return scale
                 if best[0] is None or pages < best[0]:
@@ -1144,12 +1163,15 @@ class PDFGenerator:
     def _table_height(self, table_data: list) -> float:
         """在暫存 PDF 量測表格高度（mm）；超過一頁則回傳 inf。"""
         scratch = self._new_pdf()
-        scratch.add_page(kind='content')
-        top = scratch.get_y()
-        self._add_table(scratch, table_data)
-        if scratch.page > 1:
-            return float('inf')
-        return scratch.get_y() - top
+        try:
+            scratch.add_page(kind='content')
+            top = scratch.get_y()
+            self._add_table(scratch, table_data)
+            if scratch.page > 1:
+                return float('inf')
+            return scratch.get_y() - top
+        finally:
+            self._release_fonts(scratch)
 
     # 標題至少要留這麼多空間給後續內容，否則整個標題換頁
     _HEADING_MIN_MM = 40
@@ -1343,7 +1365,10 @@ class PDFGenerator:
                     report_content=report['report_content'],
                 )
 
-        return bytes(pdf.output())
+        try:
+            return bytes(pdf.output())
+        finally:
+            self._release_fonts(pdf)
 
     def generate_analyst_report_pdf(
         self,
@@ -1386,4 +1411,7 @@ class PDFGenerator:
             report_content=report_content,
         )
 
-        return bytes(pdf.output())
+        try:
+            return bytes(pdf.output())
+        finally:
+            self._release_fonts(pdf)

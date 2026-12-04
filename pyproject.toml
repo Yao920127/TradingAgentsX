@@ -37,3 +37,9 @@ dependencies = [
     "typing-extensions>=4.14.0",
     "yfinance>=0.2.63",
 ]
+
+[tool.pytest.ini_options]
+# 讓 `pytest` 與 `python -m pytest` 行為一致：專案根目錄加入 sys.path，
+# 否則直接執行 pytest 會出現 ModuleNotFoundError: No module named 'tradingagents'
+pythonpath = ["."]
+testpaths = ["tests"]

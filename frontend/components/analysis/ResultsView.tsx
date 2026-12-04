@@ -170,7 +170,8 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
     });
   }
 
-  if (entries.analysts.length > 0) {
+  // 舊報告（沒有 analyst_summary）不顯示空的摘要階段，辯論箭頭也維持原本的流向。
+  if (entries.analysts.length > 0 && entries.summary) {
     const summary = entries.summary;
     const colour = AGENT_COLOR.summarizer;
     stages.push({
@@ -192,15 +193,13 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 {t.results.analysts.summarizerDesc}
               </p>
-              {summary && (
-                <button
-                  type="button"
-                  onClick={() => handleOpen(summary)}
-                  className="mt-3 text-xs font-medium text-muted-foreground hover:text-foreground"
-                >
-                  {flow.readFull}
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => handleOpen(summary)}
+                className="mt-3 text-xs font-medium text-muted-foreground hover:text-foreground"
+              >
+                {flow.readFull}
+              </button>
             </div>
           </div>
         </section>
@@ -211,7 +210,7 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
   if (entries.debate.length > 0 || entries.researchManager) {
     stages.push({
       key: "debate",
-      arrowIn: flow.arrowSummaryToDebate,
+      arrowIn: entries.summary ? flow.arrowSummaryToDebate : flow.arrowToDebate,
       node: (
         <section>
           <h2 className="mb-3 text-sm font-medium text-muted-foreground">{flow.stageDebate}</h2>

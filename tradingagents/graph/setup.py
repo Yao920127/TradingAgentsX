@@ -123,7 +123,7 @@ class GraphSetup:
 
         # 建立報告摘要節點（4 份分析師報告分別壓縮後合併，減少下游 agent input tokens）
         report_summarizer_node = create_report_summarizer(
-            self.quick_thinking_llm, self.language
+            self.quick_thinking_llm, self.language, selected_analysts
         )
 
         # 建立風險分析節點

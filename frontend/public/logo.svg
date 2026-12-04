@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>TradingAgentsX</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF2F7"/>
+    </linearGradient>
+    <linearGradient id="fil" gradientUnits="userSpaceOnUse" x1="300" y1="300" x2="724" y2="724">
+      <stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#0F172A" flood-opacity="0.16"/>
+    </filter>
+    <radialGradient id="glow0"><stop offset="0" stop-color="#4F46E5" stop-opacity="0.55"/><stop offset="1" stop-color="#4F46E5" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow1"><stop offset="0" stop-color="#06B6D4" stop-opacity="0.55"/><stop offset="1" stop-color="#06B6D4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow2"><stop offset="0" stop-color="#06B6D4" stop-opacity="0.55"/><stop offset="1" stop-color="#06B6D4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow3"><stop offset="0" stop-color="#4F46E5" stop-opacity="0.55"/><stop offset="1" stop-color="#4F46E5" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow4"><stop offset="0" stop-color="#FB7185" stop-opacity="0.55"/><stop offset="1" stop-color="#FB7185" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow5"><stop offset="0" stop-color="#06B6D4" stop-opacity="0.55"/><stop offset="1" stop-color="#06B6D4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow6"><stop offset="0" stop-color="#4F46E5" stop-opacity="0.55"/><stop offset="1" stop-color="#4F46E5" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <rect x="112" y="112" width="800" height="800" rx="196" fill="url(#plate)" stroke="#E2E8F0" stroke-width="3" filter="url(#shadow)"/>
+  <rect x="116" y="116" width="792" height="792" rx="192" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <g stroke-opacity="0.55">
+  <line x1="412.9" y1="340.4" x2="512.0" y2="512.0" stroke="url(#fil)" stroke-width="5" stroke-linecap="round"/>
+  <line x1="611.1" y1="340.4" x2="512.0" y2="512.0" stroke="url(#fil)" stroke-width="5" stroke-linecap="round"/>
+  <line x1="313.9" y1="512.0" x2="512.0" y2="512.0" stroke="url(#fil)" stroke-width="5" stroke-linecap="round"/>
+  <line x1="710.1" y1="512.0" x2="512.0" y2="512.0" stroke="url(#fil)" stroke-width="5" stroke-linecap="round"/>
+  <line x1="412.9" y1="683.6" x2="512.0" y2="512.0" stroke="url(#fil)" stroke-width="5" stroke-linecap="round"/>
+  <line x1="611.1" y1="683.6" x2="512.0" y2="512.0" stroke="url(#fil)" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <g>
+    <polygon points="322.9,288.4 412.9,340.4 412.9,444.4 322.9,392.4" fill="#4F46E5" fill-opacity="0.34"/>
+    <polygon points="503.0,288.4 412.9,340.4 412.9,444.4 503.0,392.4" fill="#3730A3" fill-opacity="0.30"/>
+    <polygon points="412.9,236.4 503.0,288.4 412.9,340.4 322.9,288.4" fill="#818CF8" fill-opacity="0.55"/>
+    <circle cx="412.9" cy="340.4" r="64.5" fill="url(#glow0)"/>
+    <circle cx="412.9" cy="340.4" r="31.2" fill="#4F46E5"/>
+    <circle cx="403.6" cy="330.0" r="10.4" fill="#fff" fill-opacity="0.75"/>
+    <polygon points="412.9,236.4 503.0,288.4 503.0,392.4 412.9,444.4 322.9,392.4 322.9,288.4" fill="none" stroke="#3730A3" stroke-opacity="0.55" stroke-width="2.4" stroke-linejoin="round"/>
+    <polyline points="322.9,288.4 412.9,340.4 503.0,288.4" fill="none" stroke="#fff" stroke-opacity="0.8" stroke-width="2"/>
+    <line x1="412.9" y1="340.4" x2="412.9" y2="444.4" stroke="#fff" stroke-opacity="0.55" stroke-width="2"/>
+  </g>
+  <g>
+    <polygon points="521.0,288.4 611.1,340.4 611.1,444.4 521.0,392.4" fill="#22D3EE" fill-opacity="0.34"/>
+    <polygon points="701.1,288.4 611.1,340.4 611.1,444.4 701.1,392.4" fill="#0891B2" fill-opacity="0.30"/>
+    <polygon points="611.1,236.4 701.1,288.4 611.1,340.4 521.0,288.4" fill="#A5F3FC" fill-opacity="0.55"/>
+    <circle cx="611.1" cy="340.4" r="64.5" fill="url(#glow1)"/>
+    <circle cx="611.1" cy="340.4" r="31.2" fill="#06B6D4"/>
+    <circle cx="601.7" cy="330.0" r="10.4" fill="#fff" fill-opacity="0.75"/>
+    <polygon points="611.1,236.4 701.1,288.4 701.1,392.4 611.1,444.4 521.0,392.4 521.0,288.4" fill="none" stroke="#0891B2" stroke-opacity="0.55" stroke-width="2.4" stroke-linejoin="round"/>
+    <polyline points="521.0,288.4 611.1,340.4 701.1,288.4" fill="none" stroke="#fff" stroke-opacity="0.8" stroke-width="2"/>
+    <line x1="611.1" y1="340.4" x2="611.1" y2="444.4" stroke="#fff" stroke-opacity="0.55" stroke-width="2"/>
+  </g>
+  <g>
+    <polygon points="223.8,460.0 313.9,512.0 313.9,616.0 223.8,564.0" fill="#22D3EE" fill-opacity="0.34"/>
+    <polygon points="403.9,460.0 313.9,512.0 313.9,616.0 403.9,564.0" fill="#0891B2" fill-opacity="0.30"/>
+    <polygon points="313.9,408.0 403.9,460.0 313.9,512.0 223.8,460.0" fill="#A5F3FC" fill-opacity="0.55"/>
+    <circle cx="313.9" cy="512.0" r="64.5" fill="url(#glow2)"/>
+    <circle cx="313.9" cy="512.0" r="31.2" fill="#06B6D4"/>
+    <circle cx="304.5" cy="501.6" r="10.4" fill="#fff" fill-opacity="0.75"/>
+    <polygon points="313.9,408.0 403.9,460.0 403.9,564.0 313.9,616.0 223.8,564.0 223.8,460.0" fill="none" stroke="#0891B2" stroke-opacity="0.55" stroke-width="2.4" stroke-linejoin="round"/>
+    <polyline points="223.8,460.0 313.9,512.0 403.9,460.0" fill="none" stroke="#fff" stroke-opacity="0.8" stroke-width="2"/>
+    <line x1="313.9" y1="512.0" x2="313.9" y2="616.0" stroke="#fff" stroke-opacity="0.55" stroke-width="2"/>
+  </g>
+  <g>
+    <polygon points="620.1,460.0 710.1,512.0 710.1,616.0 620.1,564.0" fill="#4F46E5" fill-opacity="0.34"/>
+    <polygon points="800.2,460.0 710.1,512.0 710.1,616.0 800.2,564.0" fill="#3730A3" fill-opacity="0.30"/>
+    <polygon points="710.1,408.0 800.2,460.0 710.1,512.0 620.1,460.0" fill="#818CF8" fill-opacity="0.55"/>
+    <circle cx="710.1" cy="512.0" r="64.5" fill="url(#glow3)"/>
+    <circle cx="710.1" cy="512.0" r="31.2" fill="#4F46E5"/>
+    <circle cx="700.8" cy="501.6" r="10.4" fill="#fff" fill-opacity="0.75"/>
+    <polygon points="710.1,408.0 800.2,460.0 800.2,564.0 710.1,616.0 620.1,564.0 620.1,460.0" fill="none" stroke="#3730A3" stroke-opacity="0.55" stroke-width="2.4" stroke-linejoin="round"/>
+    <polyline points="620.1,460.0 710.1,512.0 800.2,460.0" fill="none" stroke="#fff" stroke-opacity="0.8" stroke-width="2"/>
+    <line x1="710.1" y1="512.0" x2="710.1" y2="616.0" stroke="#fff" stroke-opacity="0.55" stroke-width="2"/>
+  </g>
+  <g>
+    <polygon points="421.9,460.0 512.0,512.0 512.0,616.0 421.9,564.0" fill="#FB7185" fill-opacity="0.34"/>
+    <polygon points="602.1,460.0 512.0,512.0 512.0,616.0 602.1,564.0" fill="#E11D48" fill-opacity="0.30"/>
+    <polygon points="512.0,408.0 602.1,460.0 512.0,512.0 421.9,460.0" fill="#FECDD3" fill-opacity="0.55"/>
+    <circle cx="512.0" cy="512.0" r="64.5" fill="url(#glow4)"/>
+    <circle cx="512.0" cy="512.0" r="31.2" fill="#FB7185"/>
+    <circle cx="502.6" cy="501.6" r="10.4" fill="#fff" fill-opacity="0.75"/>
+    <polygon points="512.0,408.0 602.1,460.0 602.1,564.0 512.0,616.0 421.9,564.0 421.9,460.0" fill="none" stroke="#E11D48" stroke-opacity="0.55" stroke-width="2.4" stroke-linejoin="round"/>
+    <polyline points="421.9,460.0 512.0,512.0 602.1,460.0" fill="none" stroke="#fff" stroke-opacity="0.8" stroke-width="2"/>
+    <line x1="512.0" y1="512.0" x2="512.0" y2="616.0" stroke="#fff" stroke-opacity="0.55" stroke-width="2"/>
+  </g>
+  <g>
+    <polygon points="322.9,631.6 412.9,683.6 412.9,787.6 322.9,735.6" fill="#22D3EE" fill-opacity="0.34"/>
+    <polygon points="503.0,631.6 412.9,683.6 412.9,787.6 503.0,735.6" fill="#0891B2" fill-opacity="0.30"/>
+    <polygon points="412.9,579.6 503.0,631.6 412.9,683.6 322.9,631.6" fill="#A5F3FC" fill-opacity="0.55"/>
+    <circle cx="412.9" cy="683.6" r="64.5" fill="url(#glow5)"/>
+    <circle cx="412.9" cy="683.6" r="31.2" fill="#06B6D4"/>
+    <circle cx="403.6" cy="673.2" r="10.4" fill="#fff" fill-opacity="0.75"/>
+    <polygon points="412.9,579.6 503.0,631.6 503.0,735.6 412.9,787.6 322.9,735.6 322.9,631.6" fill="none" stroke="#0891B2" stroke-opacity="0.55" stroke-width="2.4" stroke-linejoin="round"/>
+    <polyline points="322.9,631.6 412.9,683.6 503.0,631.6" fill="none" stroke="#fff" stroke-opacity="0.8" stroke-width="2"/>
+    <line x1="412.9" y1="683.6" x2="412.9" y2="787.6" stroke="#fff" stroke-opacity="0.55" stroke-width="2"/>
+  </g>
+  <g>
+    <polygon points="521.0,631.6 611.1,683.6 611.1,787.6 521.0,735.6" fill="#4F46E5" fill-opacity="0.34"/>
+    <polygon points="701.1,631.6 611.1,683.6 611.1,787.6 701.1,735.6" fill="#3730A3" fill-opacity="0.30"/>
+    <polygon points="611.1,579.6 701.1,631.6 611.1,683.6 521.0,631.6" fill="#818CF8" fill-opacity="0.55"/>
+    <circle cx="611.1" cy="683.6" r="64.5" fill="url(#glow6)"/>
+    <circle cx="611.1" cy="683.6" r="31.2" fill="#4F46E5"/>
+    <circle cx="601.7" cy="673.2" r="10.4" fill="#fff" fill-opacity="0.75"/>
+    <polygon points="611.1,579.6 701.1,631.6 701.1,735.6 611.1,787.6 521.0,735.6 521.0,631.6" fill="none" stroke="#3730A3" stroke-opacity="0.55" stroke-width="2.4" stroke-linejoin="round"/>
+    <polyline points="521.0,631.6 611.1,683.6 701.1,631.6" fill="none" stroke="#fff" stroke-opacity="0.8" stroke-width="2"/>
+    <line x1="611.1" y1="683.6" x2="611.1" y2="787.6" stroke="#fff" stroke-opacity="0.55" stroke-width="2"/>
+  </g>
+</svg>
