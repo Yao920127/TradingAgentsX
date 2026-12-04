@@ -170,8 +170,8 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
     });
   }
 
-  // 舊報告（沒有 analyst_summary）不顯示空的摘要階段，辯論箭頭也維持原本的流向。
-  if (entries.analysts.length > 0 && entries.summary) {
+  // 有分析師報告就保留總結分析師卡片；舊報告可能沒有保存摘要內容。
+  if (entries.analysts.length > 0) {
     const summary = entries.summary;
     const colour = AGENT_COLOR.summarizer;
     stages.push({
@@ -193,13 +193,19 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 {t.results.analysts.summarizerDesc}
               </p>
-              <button
-                type="button"
-                onClick={() => handleOpen(summary)}
-                className="mt-3 text-xs font-medium text-muted-foreground hover:text-foreground"
-              >
-                {flow.readFull}
-              </button>
+              {summary ? (
+                <button
+                  type="button"
+                  onClick={() => handleOpen(summary)}
+                  className="mt-3 text-xs font-medium text-muted-foreground hover:text-foreground"
+                >
+                  {flow.readFull}
+                </button>
+              ) : (
+                <p className="mt-3 text-xs text-muted-foreground">
+                  {flow.summaryUnavailable}
+                </p>
+              )}
             </div>
           </div>
         </section>

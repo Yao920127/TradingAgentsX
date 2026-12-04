@@ -623,6 +623,7 @@ export const en = {
       stageTrader: "③ Trader Proposal",
       stageRisk: "④ Risk Panel",
       arrowToSummary: "Four reports go to the Report Summarizer",
+      summaryUnavailable: "No summary was saved with this historical report.",
       arrowToDebate: "Four reports go to the research team for debate",
       arrowSummaryToDebate: "Summary goes to the debate agents",
       arrowToJudge: "Both sides have spoken; the Research Manager rules",

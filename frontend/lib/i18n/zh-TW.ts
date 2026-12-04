@@ -481,6 +481,7 @@ export const zhTW = {
       stageTrader: "③ 交易員提案",
       stageRisk: "④ 風險三方會審",
       arrowToSummary: "四份報告交給報告總結分析師整合",
+      summaryUnavailable: "這份歷史報告沒有保存總結摘要。",
       arrowToDebate: "四份報告交給研究團隊辯論",
       arrowSummaryToDebate: "摘要分送辯論代理",
       arrowToJudge: "多空雙方陳述完畢，交由研究經理裁決",
