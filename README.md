@@ -14,8 +14,6 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-Latest-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://tradingagentsx.up.railway.app)
-[![程式碼地圖](https://img.shields.io/badge/程式碼地圖-Floorplan-7c3aed?logo=googlemaps&logoColor=white)](https://floorplan-tradinganentsx.up.railway.app/)
 
 </div>
 
