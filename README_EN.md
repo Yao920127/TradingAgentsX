@@ -8,14 +8,11 @@
 
 **An AI stock trading analysis platform based on LangGraph, combining multiple specialized AI agents for collaborative decision-making**
 
-[![GitHub](https://img.shields.io/badge/GitHub-MarkLo127/TradingAgentsX-blue?logo=github)](https://github.com/MarkLo127/TradingAgentsX)
+[![GitHub](https://img.shields.io/badge/GitHub-Yao920127/TradingAgentsX-blue?logo=github)](https://github.com/Yao920127/TradingAgentsX)
 [![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python)](https://www.python.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Latest-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
-
-[![Deploy on Railway](https://railway.app/button.svg)](https://tradingagentsx.up.railway.app)
-[![Codebase Map](https://img.shields.io/badge/Codebase_Map-Floorplan-7c3aed?logo=googlemaps&logoColor=white)](https://floorplan-tradinganentsx.up.railway.app/)
 
 </div>
 
