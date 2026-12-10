@@ -26,7 +26,7 @@ export function Header() {
   const isReportDetailPage = pathname === "/analysis/results";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background pwa-safe-header">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/75 pwa-safe-header">
       <div className="container mx-auto px-4 py-4 md:py-5">
         <div className="flex items-center justify-between">
           {/* Logo */}

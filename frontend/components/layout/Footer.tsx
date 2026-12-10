@@ -5,7 +5,7 @@
 
 export function Footer() {
   return (
-    <footer className="bg-near-black text-white">
+    <footer className="relative z-10 bg-near-black text-white">
       <div className="container mx-auto px-4 py-8">
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <div className="text-xs text-muted-slate">

@@ -1,10 +1,11 @@
 /**
- * Slide-in panel that shows one agent's full markdown report, so the main
- * page can stay a compact flow of summary cards.
+ * Full-screen modal viewer that shows one agent's full markdown report,
+ * so the main page can stay a compact flow of summary cards.
  */
 "use client";
 
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { MarkdownReport } from "@/components/analysis/MarkdownReport";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -21,31 +22,45 @@ export function ReportDrawer({ title, content, onClose }: ReportDrawerProps) {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [onClose]);
 
-  return (
-    <div className="fixed inset-0 z-[60] flex justify-end bg-black/50" onClick={onClose}>
-      <aside
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        className="h-full w-full max-w-2xl overflow-y-auto border-l border-border bg-background p-6 shadow-2xl"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <div className="mb-4 flex items-center justify-between gap-4">
-          <h3 className="text-xl font-bold">{title}</h3>
+  const modal = (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      className="fixed inset-0 z-[70] flex flex-col bg-background"
+    >
+      <header className="shrink-0 border-b border-border bg-background/90 backdrop-blur-md">
+        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-6 py-4">
+          <h3 className="font-display text-xl font-bold tracking-tight text-foreground md:text-2xl">
+            {title}
+          </h3>
           <button
             type="button"
             onClick={onClose}
-            className="shrink-0 rounded-full px-3 py-1 text-sm text-muted-foreground hover:bg-muted"
+            className="shrink-0 rounded-full border border-border px-4 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
           >
             {t.results.flow.close} ✕
           </button>
         </div>
-        <MarkdownReport compact={false}>{content}</MarkdownReport>
-      </aside>
+      </header>
+
+      <div className="flex-1 overflow-y-auto">
+        <div className="mx-auto w-full max-w-5xl px-6 py-8 md:px-10 md:py-10">
+          <MarkdownReport compact={false}>{content}</MarkdownReport>
+        </div>
+      </div>
     </div>
   );
+
+  if (typeof document === "undefined") return null;
+  return createPortal(modal, document.body);
 }

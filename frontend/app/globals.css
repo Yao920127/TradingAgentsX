@@ -483,7 +483,113 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-heartbeat,
   .gradient-shimmer,
-  .animate-cta-pulse {
+  .animate-cta-pulse,
+  .ambient-wash-primary,
+  .ambient-wash-secondary,
+  .ambient-wash-tertiary {
     animation: none !important;
   }
+}
+
+/* ========================================
+   GLOBAL AMBIENT BACKGROUND
+   ======================================== */
+@keyframes ambientDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2.5%, 3%, 0) scale(1.05);
+  }
+}
+
+@keyframes ambientDriftReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-2.5%, 2%, 0) scale(1.04);
+  }
+}
+
+.ambient-wash-primary {
+  background: radial-gradient(
+    circle at 40% 40%,
+    rgba(0, 60, 51, 0.14) 0%,
+    rgba(237, 252, 233, 0.85) 45%,
+    transparent 76%
+  );
+  animation: ambientDrift 24s ease-in-out infinite;
+}
+
+.ambient-wash-secondary {
+  background: radial-gradient(
+    circle at 60% 40%,
+    rgba(24, 99, 220, 0.11) 0%,
+    rgba(241, 245, 255, 0.85) 48%,
+    transparent 76%
+  );
+  animation: ambientDriftReverse 28s ease-in-out infinite;
+}
+
+.ambient-wash-tertiary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 119, 89, 0.08) 0%,
+    rgba(238, 236, 231, 0.72) 48%,
+    transparent 76%
+  );
+  animation: ambientDrift 32s ease-in-out infinite;
+}
+
+.dark .ambient-wash-primary {
+  background: radial-gradient(
+    circle at 40% 40%,
+    rgba(0, 60, 51, 0.48) 0%,
+    rgba(61, 219, 180, 0.09) 42%,
+    transparent 72%
+  );
+}
+
+.dark .ambient-wash-secondary {
+  background: radial-gradient(
+    circle at 60% 40%,
+    rgba(24, 99, 220, 0.16) 0%,
+    rgba(7, 24, 41, 0.55) 46%,
+    transparent 74%
+  );
+}
+
+.dark .ambient-wash-tertiary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 119, 89, 0.08) 0%,
+    rgba(0, 60, 51, 0.18) 46%,
+    transparent 74%
+  );
+}
+
+.ambient-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 23, 28, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 28, 0.065) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 88% 72% at 50% 22%,
+    rgba(0, 0, 0, 1) 18%,
+    rgba(0, 0, 0, 0.45) 58%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 88% 72% at 50% 22%,
+    rgba(0, 0, 0, 1) 18%,
+    rgba(0, 0, 0, 0.45) 58%,
+    transparent 100%
+  );
+}
+
+.dark .ambient-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.065) 1px, transparent 1px);
 }

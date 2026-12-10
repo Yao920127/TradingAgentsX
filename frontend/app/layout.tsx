@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { AmbientBackground } from "@/components/layout/AmbientBackground";
 import { AnalysisProvider } from "@/context/AnalysisContext";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { AuthProvider } from "@/contexts/auth-context";
@@ -148,8 +149,9 @@ export default function RootLayout({
               <SyncInitializer />
               <AnalysisProvider>
                 <div className="flex flex-col min-h-screen bg-background relative isolate">
+                  <AmbientBackground />
                   <Header />
-                  <main className="flex-1">{children}</main>
+                  <main className="relative flex-1">{children}</main>
                   <Footer />
                 </div>
               </AnalysisProvider>
