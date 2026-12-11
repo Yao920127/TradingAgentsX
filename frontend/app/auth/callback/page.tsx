@@ -6,6 +6,7 @@
 
 import { useEffect, useRef, useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { AlertTriangle } from "lucide-react";
 import { useAuth } from "@/contexts/auth-context";
 import { consumeOAuthState } from "@/lib/oauth-state";
 
@@ -96,7 +97,7 @@ function AuthCallbackContent() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center p-8 max-w-md">
-          <div className="text-destructive text-5xl mb-4">⚠️</div>
+          <AlertTriangle className="w-12 h-12 text-destructive mx-auto mb-4" />
           <h1 className="text-2xl font-bold mb-2">登入失敗</h1>
           <p className="text-muted-foreground mb-4">{error}</p>
           <button

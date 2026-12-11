@@ -4,7 +4,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Settings, Cloud, CloudOff } from "lucide-react";
+import { Settings, Cloud, CloudOff, Lock, Lightbulb, CheckCircle2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -242,7 +242,8 @@ export function ApiSettingsDialog() {
           <DialogTitle>{t.settings.apiConfiguration}</DialogTitle>
           <DialogDescription>
             {t.settings.description}
-            <span className="block mt-1 text-xs text-deep-green dark:text-pale-green ">
+            <span className="flex items-center gap-1.5 mt-1 text-xs text-deep-green dark:text-pale-green ">
+              <Lock className="w-3.5 h-3.5 shrink-0" />
               {t.settings.encryptionEnabled}
             </span>
           </DialogDescription>
@@ -251,8 +252,9 @@ export function ApiSettingsDialog() {
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-2">
-              <div className="bg-secondary border border-border rounded-lg p-3 text-deep-green dark:text-pale-green text-sm">
-                {t.settings.onlyFillNeeded}
+              <div className="flex items-start gap-2 bg-secondary border border-border rounded-lg p-3 text-deep-green dark:text-pale-green text-sm">
+                <Lightbulb className="w-4 h-4 mt-0.5 shrink-0" />
+                <span>{t.settings.onlyFillNeeded}</span>
               </div>
             </div>
 
@@ -502,8 +504,9 @@ export function ApiSettingsDialog() {
             </div>
 
             {saveSuccess && (
-              <div className="bg-pale-green dark:bg-deep-green/40 border border-deep-green/30 dark:border-pale-green/30 rounded-lg p-3 text-deep-green dark:text-pale-green text-sm">
-                {t.settings.settingsSaved}
+              <div className="flex items-center gap-2 bg-pale-green dark:bg-deep-green/40 border border-deep-green/30 dark:border-pale-green/30 rounded-lg p-3 text-deep-green dark:text-pale-green text-sm">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>{t.settings.settingsSaved}</span>
               </div>
             )}
 

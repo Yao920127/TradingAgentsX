@@ -284,9 +284,9 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
   }
 
   const marketLabels: Record<string, string> = {
-    us: `🇺🇸 ${t.form.usMarket}`,
-    twse: `🇹🇼 ${t.form.twseMarket}`,
-    tpex: `🇹🇼 ${t.form.tpexMarket}`,
+    us: t.form.usMarket,
+    twse: t.form.twseMarket,
+    tpex: t.form.tpexMarket,
   };
   const marketLabel =
     marketLabels[(analysisResult.market_type ?? marketType ?? "us") as string] ?? null;

@@ -138,13 +138,13 @@ const ANALYSTS = [
 
 // Market type labels - dynamic function to support translations
 const getMarketLabels = (t: ReturnType<typeof useLanguage>["t"]) => ({
-  us: { label: `🇺🇸 ${t.form.usMarket}`, description: t.form.tickerDescUS },
+  us: { label: t.form.usMarket, description: t.form.tickerDescUS },
   twse: {
-    label: `🇹🇼 ${t.form.twseMarket}`,
+    label: t.form.twseMarket,
     description: t.form.tickerDescTWSE,
   },
   tpex: {
-    label: `🇹🇼 ${t.form.tpexMarket}`,
+    label: t.form.tpexMarket,
     description: t.form.tickerDescTPEX,
   },
 });

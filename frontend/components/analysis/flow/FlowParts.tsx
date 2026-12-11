@@ -4,6 +4,7 @@
  */
 "use client";
 
+import { Scale } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { cn } from "@/lib/utils";
 import type { ReportDigest } from "@/lib/report-summary";
@@ -149,7 +150,8 @@ export function RulingCard({ entry, onOpen }: { entry: FlowEntry; onOpen: OpenEn
       className="mx-auto block w-full max-w-2xl rounded-2xl border-2 p-5 text-left transition hover:-translate-y-0.5"
       style={{ borderColor: tint(colour, 45), backgroundColor: tint(colour, 6) }}
     >
-      <p className="text-xs font-bold" style={{ color: colour }}>
+      <p className="flex items-center gap-1.5 text-xs font-bold" style={{ color: colour }}>
+        <Scale className="w-3.5 h-3.5" />
         {t.results.flow.judgeBadge}
       </p>
       <p className="mt-1 font-semibold">{entry.label}</p>

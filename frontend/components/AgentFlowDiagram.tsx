@@ -20,7 +20,12 @@ import {
   Target,
   BarChart3,
   FileText,
-  BookOpen
+  BookOpen,
+  Download,
+  Bot,
+  Search,
+  Scale,
+  Check
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -98,8 +103,9 @@ export function AgentFlowDiagram() {
     <div className="w-full max-w-7xl mx-auto space-y-6">
       {/* Data Sources Layer */}
       <div>
-        <h3 className="text-center text-sm font-semibold text-muted-foreground mb-4">
-          📥 {t.flowDiagram.layer1}
+        <h3 className="flex items-center justify-center gap-1.5 text-sm font-semibold text-muted-foreground mb-4">
+          <Download className="w-4 h-4" />
+          {t.flowDiagram.layer1}
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <DataSourceCard
@@ -134,8 +140,9 @@ export function AgentFlowDiagram() {
 
       {/* Analysts Layer - 4 agents */}
       <div>
-        <h3 className="text-center text-sm font-semibold text-muted-foreground mb-4">
-          🤖 {t.flowDiagram.layer2}
+        <h3 className="flex items-center justify-center gap-1.5 text-sm font-semibold text-muted-foreground mb-4">
+          <Bot className="w-4 h-4" />
+          {t.flowDiagram.layer2}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <AgentCard
@@ -188,8 +195,9 @@ export function AgentFlowDiagram() {
 
       {/* Researchers Layer - 2 agents */}
       <div>
-        <h3 className="text-center text-sm font-semibold text-muted-foreground mb-4">
-          🔍 {t.flowDiagram.layer3}
+        <h3 className="flex items-center justify-center gap-1.5 text-sm font-semibold text-muted-foreground mb-4">
+          <Search className="w-4 h-4" />
+          {t.flowDiagram.layer3}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
           <AgentCard
@@ -242,8 +250,9 @@ export function AgentFlowDiagram() {
 
       {/* Risk Debators Layer - 3 agents */}
       <div>
-        <h3 className="text-center text-sm font-semibold text-muted-foreground mb-4">
-          ⚖️ {t.flowDiagram.layer4}
+        <h3 className="flex items-center justify-center gap-1.5 text-sm font-semibold text-muted-foreground mb-4">
+          <Scale className="w-4 h-4" />
+          {t.flowDiagram.layer4}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <AgentCard
@@ -289,8 +298,9 @@ export function AgentFlowDiagram() {
 
       {/* Output Layer */}
       <div>
-        <h3 className="text-center text-sm font-semibold text-muted-foreground mb-4">
-          📊 {t.flowDiagram.finalOutput}
+        <h3 className="flex items-center justify-center gap-1.5 text-sm font-semibold text-muted-foreground mb-4">
+          <BarChart3 className="w-4 h-4" />
+          {t.flowDiagram.finalOutput}
         </h3>
         <Card className="border-2 border-dashed border-border p-6">
           <div className="text-center mb-4">
@@ -417,7 +427,7 @@ function ManagerCard({
       <div className="space-y-1">
         {tasks.map((task, index) => (
           <div key={index} className="flex items-start text-sm text-foreground ">
-            <span className="mr-2">✓</span>
+            <Check className="w-3.5 h-3.5 mr-2 mt-0.5 flex-shrink-0" />
             <span>{task}</span>
           </div>
         ))}

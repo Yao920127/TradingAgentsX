@@ -4,7 +4,7 @@
  */
 "use client";
 
-import { AlertCircle, Clock, TrendingUp } from "lucide-react";
+import { AlertCircle, Clock, TrendingUp, Lightbulb } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 interface ErrorAlertProps {
@@ -100,8 +100,9 @@ export function ErrorAlert({ error }: ErrorAlertProps) {
 
               {/* Solutions */}
               <div className="bg-secondary border border-border p-4 rounded-lg mt-4">
-                <p className="text-sm font-semibold text-deep-green dark:text-pale-green mb-2">
-                  💡 解決方案：
+                <p className="flex items-center gap-1.5 text-sm font-semibold text-deep-green dark:text-pale-green mb-2">
+                  <Lightbulb className="w-4 h-4 shrink-0" />
+                  解決方案：
                 </p>
                 <ul className="text-sm text-deep-green dark:text-pale-green space-y-1.5 list-disc list-inside">
                   <li>等待額度重置（通常為每日重置）</li>

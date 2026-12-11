@@ -42,9 +42,9 @@ export const en = {
     apiConfiguration: "API Configuration",
     description:
       "Configure your API keys. They are stored encrypted in your browser.",
-    encryptionEnabled: "🔒 AES-256-GCM encryption enabled",
+    encryptionEnabled: "AES-256-GCM encryption enabled",
     onlyFillNeeded:
-      "💡 Only fill in the API keys for the model providers you want to use. For example, if using Claude, only fill in the Claude API key.",
+      "Only fill in the API keys for the model providers you want to use. For example, if using Claude, only fill in the Claude API key.",
 
     // Sections
     stockMarketApis: "Stock Market Data APIs (fill based on market)",
@@ -101,7 +101,7 @@ export const en = {
     saveSettings: "Save Settings",
     clearSettings: "Clear Settings",
     processing: "Processing...",
-    settingsSaved: "✓ Settings saved successfully",
+    settingsSaved: "Settings saved successfully",
     verifyingKeys: "Verifying keys...",
     keyInvalid: "Invalid {provider} API key — please check and re-enter it",
     keyUnreachable: "Could not reach {provider} to verify this key (it has been saved)",
@@ -523,9 +523,9 @@ export const en = {
     otherCustomModel: "Other (Custom Model)",
     quickResponseModel: "Quick response model",
     complexReasoningModel: "Complex reasoning model",
-    localModelNoApiKey: "🆓 Local model - No API Key needed",
-    needsOpenAiApiKey: "☁️ Requires OpenAI API Key",
-    needsGeminiApiKey: "☁️ Requires Gemini API Key",
+    localModelNoApiKey: "Local model - No API Key needed",
+    needsOpenAiApiKey: "Requires OpenAI API Key",
+    needsGeminiApiKey: "Requires Gemini API Key",
 
     // Depth levels
     depthShallow: "Shallow (1 round)",
@@ -632,7 +632,7 @@ export const en = {
       arrowToRiskJudge: "All three stances heard; the Risk Manager rules",
       finalCall: "Final Call",
       viewFinal: "Read full decision",
-      judgeBadge: "⚖ Ruling",
+      judgeBadge: "Ruling",
       coreArguments: "Key arguments",
       readFull: "Read full argument →",
       readFullVerdict: "Read full ruling →",

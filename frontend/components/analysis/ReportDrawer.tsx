@@ -6,6 +6,7 @@
 
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
+import { X } from "lucide-react";
 import { MarkdownReport } from "@/components/analysis/MarkdownReport";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -46,9 +47,10 @@ export function ReportDrawer({ title, content, onClose }: ReportDrawerProps) {
           <button
             type="button"
             onClick={onClose}
-            className="shrink-0 rounded-full border border-border px-4 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+            className="inline-flex items-center gap-1.5 shrink-0 rounded-full border border-border px-4 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
           >
-            {t.results.flow.close} ✕
+            {t.results.flow.close}
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
       </header>

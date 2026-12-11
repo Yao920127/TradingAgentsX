@@ -54,7 +54,7 @@ export const zhTW = {
     viewHistory: "查看歷史",
     
     // 核心特色
-    coreFeatures: "🎯 核心特色",
+    coreFeatures: "核心特色",
     coreFeaturesDesc: "基於 LangGraph 的智能股票交易分析平台，結合多個 AI 代理進行協作決策",
     
     // 特色卡片
@@ -80,15 +80,15 @@ export const zhTW = {
     },
     
     // 12 位專業代理團隊
-    professionalAgents: "👥 13 位專業代理團隊",
+    professionalAgents: "13 位專業代理團隊",
     professionalAgentsDesc: "每個代理都有其專業職責，協同工作產生高質量的交易決策",
-    analystsTeamTitle: "📊 分析師團隊 (5 位)",
-    researchTeamTitle: "🔍 研究團隊 (3 位)",
-    tradingTeamTitle: "💼 交易團隊 (1 位)",
-    riskTeamTitle: "🛡️ 風險管理團隊 (4 位)",
+    analystsTeamTitle: "分析師團隊 (5 位)",
+    researchTeamTitle: "研究團隊 (3 位)",
+    tradingTeamTitle: "交易團隊 (1 位)",
+    riskTeamTitle: "風險管理團隊 (4 位)",
     
     // 工作流程
-    workflowTitle: "🔄 分析師協作流程",
+    workflowTitle: "分析師協作流程",
     workflowDescription: "四大分析師代理如何從不同資料來源收集資訊，並產生綜合分析報告",
     
     // 流程步驟
@@ -102,12 +102,12 @@ export const zhTW = {
     },
     
     // LLM 支援
-    llmSupport: "🌍 多模型支援",
+    llmSupport: "多模型支援",
     llmSupportDesc: "支援業界領先的多家 LLM 提供商，每個模型可配置獨立的 API Key 和 Base URL",
-    llmFeatures: "✅ 完整支援自訂端點 | ✅ 三層獨立配置（快速思維/深層思維/嵌入） | ✅ BYOK 模式",
+    llmFeatures: "完整支援自訂端點 · 三層獨立配置（快速思維/深層思維/嵌入） · BYOK 模式",
     
     // 技術亮點
-    techHighlights: "💡 技術亮點",
+    techHighlights: "技術亮點",
     dynamicResearch: "動態研究深度",
     dynamicResearchFeatures: ["淺層 (Shallow): 1 輪快速分析", "中等 (Medium): 2 輪平衡分析", "深層 (Deep): 3+ 輪全面分析"],
     memorySystem: "長期記憶系統",
@@ -123,7 +123,7 @@ export const zhTW = {
     fullApiSupportFeatures: ["RESTful API 架構", "異步任務處理", "Swagger 互動文檔"],
 
     // Architecture map section
-    architectureMapTitle: "🗺️ 互動式系統架構地圖",
+    architectureMapTitle: "互動式系統架構地圖",
     architectureMapDesc:
       "一張圖看懂 TradingAgentsX 怎麼運作：每個模組、檔案與 API 都有白話說明，還有導覽帶你跟著一次真實的分析請求走一遍。",
     architectureMapButton: "開啟架構地圖",
@@ -382,9 +382,9 @@ export const zhTW = {
     otherCustomModel: "Other（自訂模型）",
     quickResponseModel: "快速回應模型",
     complexReasoningModel: "複雜推理模型",
-    localModelNoApiKey: "🆓 本地模型不需 API Key",
-    needsOpenAiApiKey: "☁️ 需要 OpenAI API Key",
-    needsGeminiApiKey: "☁️ 需要 Gemini API Key",
+    localModelNoApiKey: "本地模型不需 API Key",
+    needsOpenAiApiKey: "需要 OpenAI API Key",
+    needsGeminiApiKey: "需要 Gemini API Key",
     
     // Depth levels
     depthShallow: "淺層 (1 輪)",
@@ -490,7 +490,7 @@ export const zhTW = {
       arrowToRiskJudge: "三方立場陳述完畢，交由風險經理裁決",
       finalCall: "最終裁決",
       viewFinal: "看決策全文",
-      judgeBadge: "⚖ 裁決",
+      judgeBadge: "裁決",
       coreArguments: "核心論點",
       readFull: "閱讀完整論述 →",
       readFullVerdict: "閱讀完整裁決 →",
@@ -667,8 +667,8 @@ export const zhTW = {
     title: "API 配置",
     apiConfiguration: "API 配置",
     description: "設定您的 API 金鑰。這些資訊會以加密形式儲存在瀏覽器中。",
-    encryptionEnabled: "🔒 已啟用 AES-256-GCM 加密保護",
-    onlyFillNeeded: "💡 僅需填寫您選擇的模型供應商的 API。例如，若使用 Claude 模型，只需填寫 Claude API。",
+    encryptionEnabled: "已啟用 AES-256-GCM 加密保護",
+    onlyFillNeeded: "僅需填寫您選擇的模型供應商的 API。例如，若使用 Claude 模型，只需填寫 Claude API。",
     
     // Sections
     stockMarketApis: "股市資料 API（依分析市場選擇填寫）",
@@ -722,7 +722,7 @@ export const zhTW = {
     saveSettings: "儲存設定",
     clearSettings: "清除設定",
     processing: "處理中...",
-    settingsSaved: "✓ 設定已成功儲存",
+    settingsSaved: "設定已成功儲存",
     verifyingKeys: "驗證金鑰中...",
     keyInvalid: "{provider} API Key 無效，請確認後重新輸入",
     keyUnreachable: "無法連線至 {provider}，暫時無法驗證此金鑰（已儲存）",

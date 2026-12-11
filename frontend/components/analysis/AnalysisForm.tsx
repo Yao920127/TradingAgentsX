@@ -421,7 +421,7 @@ export function AnalysisForm({ onSubmit, loading = false }: AnalysisFormProps) {
                         defaultValue={field.value}
                       >
                         <FormControl>
-                          <SelectTrigger>
+                          <SelectTrigger className="w-full">
                             <SelectValue placeholder={t.form.selectMarket} />
                           </SelectTrigger>
                         </FormControl>
@@ -430,19 +430,19 @@ export function AnalysisForm({ onSubmit, loading = false }: AnalysisFormProps) {
                             value="us"
                             className="py-3 cursor-pointer"
                           >
-                            🇺🇸 {t.form.usMarket}
+                            {t.form.usMarket}
                           </SelectItem>
                           <SelectItem
                             value="twse"
                             className="py-3 cursor-pointer"
                           >
-                            🇹🇼 {t.form.twseMarket}
+                            {t.form.twseMarket}
                           </SelectItem>
                           <SelectItem
                             value="tpex"
                             className="py-3 cursor-pointer"
                           >
-                            🇹🇼 {t.form.tpexMarket}
+                            {t.form.tpexMarket}
                           </SelectItem>
                         </SelectContent>
                       </Select>
@@ -526,7 +526,7 @@ export function AnalysisForm({ onSubmit, loading = false }: AnalysisFormProps) {
                         defaultValue={field.value?.toString() ?? "3"}
                       >
                         <FormControl>
-                          <SelectTrigger>
+                          <SelectTrigger className="w-full">
                             <SelectValue placeholder={t.form.selectDepth} />
                           </SelectTrigger>
                         </FormControl>
@@ -559,7 +559,7 @@ export function AnalysisForm({ onSubmit, loading = false }: AnalysisFormProps) {
                         defaultValue={field.value}
                       >
                         <FormControl>
-                          <SelectTrigger>
+                          <SelectTrigger className="w-full">
                             <SelectValue placeholder="選擇模型" />
                           </SelectTrigger>
                         </FormControl>
@@ -754,7 +754,7 @@ export function AnalysisForm({ onSubmit, loading = false }: AnalysisFormProps) {
                         defaultValue={field.value}
                       >
                         <FormControl>
-                          <SelectTrigger>
+                          <SelectTrigger className="w-full">
                             <SelectValue placeholder="選擇模型" />
                           </SelectTrigger>
                         </FormControl>
@@ -951,7 +951,7 @@ export function AnalysisForm({ onSubmit, loading = false }: AnalysisFormProps) {
                         defaultValue={field.value}
                       >
                         <FormControl>
-                          <SelectTrigger>
+                          <SelectTrigger className="w-full">
                             <SelectValue placeholder="選擇嵌入式模型" />
                           </SelectTrigger>
                         </FormControl>
