@@ -2,6 +2,12 @@
 
 <div align="center">
 
+<!-- Keep these links. Translations will automatically update with the README. -->
+[English](https://zdoc.app/en/Yao920127/TradingAgentsX) | 
+[日本語](https://zdoc.app/ja/Yao920127/TradingAgentsX) | 
+[한국어](https://zdoc.app/ko/Yao920127/TradingAgentsX) | 
+[Русский](https://zdoc.app/ru/Yao920127/TradingAgentsX)
+
 <img src="frontend/public/icon.png" alt="TradingAgentsX Logo" width="300" />
 
 **基於 LangGraph 的 AI 股票交易分析平台，結合多個專業 AI 代理進行協作決策**
