@@ -350,8 +350,12 @@ cd TradingAgentsX
 #### 2️⃣ 後端設置
 
 ```bash
-# 建立並啟用 uv 虛擬環境（.venv，名稱 tradingagents；找不到會自動建立並安裝依賴）
-source scripts/ensure_venv.sh
+# 第一次使用：用 uv 建立 tradingagentsx 虛擬環境（~/tradingagentsx）並安裝依賴，之後不需重複
+uv venv ~/tradingagentsx --prompt tradingagentsx
+uv pip install --python ~/tradingagentsx/bin/python -e . -r backend/requirements.txt
+
+# 啟用虛擬環境
+source ~/tradingagentsx/bin/activate
 
 # 之後新增或更新套件一律用 uv，例如：
 # uv pip install -e . -r backend/requirements.txt
@@ -387,7 +391,7 @@ bun run --cwd frontend dev
 
 ```bash
 # 確保已完成後端設置並啟用虛擬環境
-source scripts/ensure_venv.sh
+source ~/tradingagentsx/bin/activate
 
 # 啟動 TUI
 python -m tui.main

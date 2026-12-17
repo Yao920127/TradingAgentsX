@@ -168,5 +168,6 @@ if [ "$CLEAN_DEEP" -eq 1 ] && [ "$DRY_RUN" -eq 0 ]; then
   echo "💡 依賴已刪除，請重新安裝："
   echo "   bun install"
   echo "   (cd frontend && bun install)"
-  echo "   source scripts/ensure_venv.sh"
+  echo "   source ~/tradingagentsx/bin/activate"
+  echo "   uv pip install -e . -r backend/requirements.txt"
 fi

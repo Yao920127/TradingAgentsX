@@ -20,7 +20,7 @@
 
 zip 內容可重現（固定時間戳、排序）。stdout 只輸出一份 JSON 摘要。
 結束碼：0 成功；2 來源或 SKILL.md 不合法；3 輸出資料夾不是先前建置的產物；
-        4 repo 內缺少必要檔案（字型、pdf_generator…）；5 缺少 Python 相依套件（多半沒用專案 .venv）；
+        4 repo 內缺少必要檔案（字型、pdf_generator…）；5 缺少 Python 相依套件（多半沒用 tradingagentsx 環境）；
         6 參數不合法。
 """
 from __future__ import annotations
@@ -158,16 +158,17 @@ def _load_prompts_module():
 
 
 def _missing_dependency_hint(exc: ModuleNotFoundError) -> str:
-    """缺套件時說明原因：多半是沒用專案 .venv（例如落在 conda base）。"""
-    venv_python = REPO_ROOT / ".venv" / "bin" / "python"
-    in_venv = Path(sys.prefix).resolve() == (REPO_ROOT / ".venv").resolve()
+    """缺套件時說明原因：多半是沒用 tradingagentsx 環境（例如落在系統 Python）。"""
+    venv_dir = Path.home() / "tradingagentsx"
+    venv_python = venv_dir / "bin" / "python"
+    in_venv = Path(sys.prefix).resolve() == venv_dir.resolve()
     lines = [f"缺少套件 {exc.name!r}，無法載入 tradingagents 提示詞。"]
     if in_venv:
-        lines.append("目前已在專案 .venv，請執行：uv pip install -e . -r backend/requirements.txt")
+        lines.append("目前已在 tradingagentsx 環境，請執行：uv pip install -e . -r backend/requirements.txt")
     else:
-        lines.append(f"目前的 Python（{sys.executable}）不是專案 .venv。")
+        lines.append(f"目前的 Python（{sys.executable}）不是 tradingagentsx 環境。")
         lines.append("請改用專案環境再執行：")
-        lines.append("  source scripts/ensure_venv.sh && python scripts/build_skill.py")
+        lines.append("  source ~/tradingagentsx/bin/activate && python scripts/build_skill.py")
         lines.append(f"  或  {venv_python} scripts/build_skill.py")
     return "\n".join(lines)
 

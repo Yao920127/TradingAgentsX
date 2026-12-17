@@ -10,14 +10,19 @@ TradingAgentsX is a full-stack AI trading analysis platform. It orchestrates 12 
 
 ### Backend (Python 3.10+)
 
-All Python work uses **uv** in the project venv `.venv` (prompt name `tradingagents`). Never use `pip`, `conda`, or a global Python.
+All Python work uses **uv** in the `tradingagentsx` venv at `~/tradingagentsx` (outside the repo; prompt name `tradingagentsx`). Never use `pip`, `conda`, or a global Python.
 
-- Claude Code: the SessionStart hook in `.claude/settings.json` runs `scripts/ensure_venv.sh`, which creates `.venv` with uv if it is missing, installs dependencies when `pyproject.toml` / `backend/requirements.txt` change, and activates it for every Bash command. `python` already points at `.venv/bin/python`.
-- Terminal: `source scripts/ensure_venv.sh` (bash or zsh). VS Code activates `.venv` automatically via `.vscode/settings.json`.
+- First time only: `uv venv ~/tradingagentsx --prompt tradingagentsx`, then `uv pip install --python ~/tradingagentsx/bin/python -e . -r backend/requirements.txt`.
+- Terminal: `source ~/tradingagentsx/bin/activate` (bash or zsh). VS Code uses it via `.vscode/settings.json`.
+- Claude Code: there is no auto-activation hook, so run Python through `~/tradingagentsx/bin/python` (or activate the venv inside the same Bash command).
 
 ```bash
-# Create/activate the venv (idempotent)
-source scripts/ensure_venv.sh
+# First time only: create the venv and install dependencies
+uv venv ~/tradingagentsx --prompt tradingagentsx
+uv pip install --python ~/tradingagentsx/bin/python -e . -r backend/requirements.txt
+
+# Activate the venv
+source ~/tradingagentsx/bin/activate
 
 # Add or update packages — always through uv
 uv pip install <package>
