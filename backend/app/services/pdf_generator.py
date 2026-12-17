@@ -17,7 +17,6 @@ from datetime import datetime
 warnings.filterwarnings('ignore', category=UserWarning, module='matplotlib')
 import logging
 logging.getLogger('matplotlib.font_manager').setLevel(logging.ERROR)
-logger = logging.getLogger(__name__)
 
 # Matplotlib for chart generation
 import matplotlib # type: ignore
@@ -914,22 +913,9 @@ class PDFGenerator:
         pdf.ln(3)
         pdf.set_text_color(*INK)
 
-    def _draw_cover_logo(self, pdf: _ReportPDF, logo_png: bytes = None) -> None: # type: ignore
-        """Company logo on a white tile at the hero's top-right; skipped silently on failure."""
-        if not logo_png:
-            return
-        tile, pad, x, y = 30, 3, PAGE_W - 18 - 30, 14
-        try:
-            pdf.set_fill_color(*WHITE)
-            pdf.rect(x, y, tile, tile, 'F')
-            pdf.image(io.BytesIO(logo_png), x=x + pad, y=y + pad, w=tile - 2 * pad, h=tile - 2 * pad)
-        except Exception as e:
-            logger.warning("封面 logo 嵌入失敗，略過：%s", e)
-
     def _build_cover_page(self, pdf: _ReportPDF, ticker: str, analysis_date: str, language: str,
                           deep_think_llm: str = None, quick_think_llm: str = None, # type: ignore
-                          company_name: str = None, tagline: str = None, # type: ignore
-                          logo_png: bytes = None): # type: ignore
+                          company_name: str = None, tagline: str = None): # type: ignore
         """Navy hero + cream metadata area, mirroring an IC-memo cover."""
         fn = self._fn()
         pdf.header_right = f"{ticker}  ·  {get_pdf_label('header_right', language)}  ·  {analysis_date}"
@@ -953,8 +939,6 @@ class PDFGenerator:
         # Brand block (top-left)
         self._spaced_text(pdf, 18, 18, 120, 'TRADINGAGENTSX', 11, WHITE, 1.4)
         self._spaced_text(pdf, 18, 25, 120, get_pdf_label('brand_tagline', language), 7.5, ICE, 0.3)
-
-        self._draw_cover_logo(pdf, logo_png)
 
         # Kicker + title
         self._spaced_text(pdf, 18, 96, 170, get_pdf_label('cover_kicker', language), 9, GOLD, 1.0)
@@ -1285,7 +1269,6 @@ class PDFGenerator:
         quick_think_llm: str = None, # type: ignore
         company_name: str = None, # type: ignore
         currency: str = '$',
-        logo_png: bytes = None, # type: ignore
     ) -> bytes:
         """
         Generate a combined PDF containing all analyst reports.
@@ -1298,7 +1281,6 @@ class PDFGenerator:
             price_stats: Optional dict with growth_rate, duration_days, etc.
             language: 'en' or 'zh-TW'
             company_name: Optional company full name shown on the cover page
-            logo_png: Optional company logo (PNG bytes) drawn on the cover page
             currency: Symbol for the price axis and price statistics (default '$')
 
         Returns:
@@ -1346,7 +1328,7 @@ class PDFGenerator:
         # 1. Cover page (page 1 — no footer)
         self._build_cover_page(pdf, ticker, analysis_date, language,
                                deep_think_llm=deep_think_llm, quick_think_llm=quick_think_llm,
-                               company_name=company_name, logo_png=logo_png)
+                               company_name=company_name)
 
         # 2. TOC page (page 2 — no footer)
         self._build_toc_page(pdf, reports, has_chart, TEAMS, language)
