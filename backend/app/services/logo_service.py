@@ -1,7 +1,11 @@
-"""Company logo lookup: yfinance website -> domain -> favicon PNG.
+"""Company logo lookup.
 
-Only the public company domain is sent to the favicon service; results
-(including misses) are cached in memory with a TTL.
+1. yfinance website -> domain -> favicon PNG.
+2. Fallback for sites without a favicon (e.g. berkshirehathaway.com): a
+   symbol-keyed logo image.
+
+Only the public company domain / ticker symbol is sent to external services;
+results (including misses) are cached in memory with a TTL.
 """
 import logging
 import re
@@ -16,6 +20,7 @@ logger = logging.getLogger(__name__)
 
 FAVICON_URL = "https://t1.gstatic.com/faviconV2"
 FAVICON_SIZE = 128
+SYMBOL_LOGO_URL = "https://financialmodelingprep.com/image-stock/{symbol}.png"
 REQUEST_TIMEOUT_SEC = 8
 HIT_TTL_SEC = 7 * 24 * 3600
 MISS_TTL_SEC = 6 * 3600
@@ -53,26 +58,35 @@ def _lookup_website(yf_symbol: str) -> Optional[str]:
         return None
 
 
-def _fetch_favicon(domain: str) -> Optional[bytes]:
+def _download_png(url: str, params: Optional[dict], label: str) -> Optional[bytes]:
+    """GET an image and return it only when it is a reasonably small, real PNG."""
     try:
-        resp = requests.get(
-            FAVICON_URL,
-            params={
-                "client": "SOCIAL",
-                "type": "FAVICON",
-                "fallback_opts": "TYPE,SIZE,URL",
-                "url": f"https://{domain}",
-                "size": FAVICON_SIZE,
-            },
-            timeout=REQUEST_TIMEOUT_SEC,
-        )
+        resp = requests.get(url, params=params, timeout=REQUEST_TIMEOUT_SEC)
     except requests.RequestException as e:
-        logger.warning("取得 %s favicon 失敗：%s", domain, e)
+        logger.warning("取得 %s logo 失敗：%s", label, e)
         return None
     body = resp.content
     if resp.status_code != 200 or not body.startswith(PNG_MAGIC) or len(body) > MAX_LOGO_BYTES:
         return None
     return body
+
+
+def _fetch_favicon(domain: str) -> Optional[bytes]:
+    return _download_png(
+        FAVICON_URL,
+        {
+            "client": "SOCIAL",
+            "type": "FAVICON",
+            "fallback_opts": "TYPE,SIZE,URL",
+            "url": f"https://{domain}",
+            "size": FAVICON_SIZE,
+        },
+        domain,
+    )
+
+
+def _fetch_symbol_logo(yf_symbol: str) -> Optional[bytes]:
+    return _download_png(SYMBOL_LOGO_URL.format(symbol=yf_symbol), None, yf_symbol)
 
 
 def _candidate_symbols(ticker: str) -> Tuple[str, ...]:
@@ -82,10 +96,16 @@ def _candidate_symbols(ticker: str) -> Tuple[str, ...]:
 
 
 def _resolve(ticker: str) -> Optional[bytes]:
-    for symbol in _candidate_symbols(ticker):
+    symbols = _candidate_symbols(ticker)
+    for symbol in symbols:
         domain = extract_domain(_lookup_website(symbol))
-        if domain:
-            return _fetch_favicon(domain)
+        logo = _fetch_favicon(domain) if domain else None
+        if logo:
+            return logo
+    for symbol in symbols:
+        logo = _fetch_symbol_logo(symbol)
+        if logo:
+            return logo
     return None
 
 
