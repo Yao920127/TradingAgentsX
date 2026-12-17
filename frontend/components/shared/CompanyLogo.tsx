@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
+const SQUARE_MIN_RATIO = 0.9;
+const SQUARE_MAX_RATIO = 1.1;
+
 interface CompanyLogoProps {
   ticker: string;
   className?: string;
@@ -17,9 +20,12 @@ export function CompanyLogo({ ticker, className }: CompanyLogoProps) {
   // Track which ticker failed so a new ticker retries without an effect reset.
   const [failedTicker, setFailedTicker] = useState<string | null>(null);
   const failed = failedTicker === ticker;
+  // Square logos fill and are cropped by the circle; other shapes stay whole.
+  const [squareTicker, setSquareTicker] = useState<string | null>(null);
+  const isSquare = squareTicker === ticker;
 
   const box = cn(
-    "flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-white sm:h-14 sm:w-14",
+    "flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-white dark:bg-zinc-700 sm:h-14 sm:w-14",
     className,
   );
 
@@ -37,8 +43,13 @@ export function CompanyLogo({ ticker, className }: CompanyLogoProps) {
       <img
         src={`/api/logo/${encodeURIComponent(ticker)}`}
         alt=""
-        className="h-full w-full object-contain p-1.5"
+        className={cn("h-full w-full", isSquare ? "object-cover" : "object-contain p-2")}
         loading="lazy"
+        onLoad={(e) => {
+          const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
+          const ratio = h > 0 ? w / h : 0;
+          if (ratio >= SQUARE_MIN_RATIO && ratio <= SQUARE_MAX_RATIO) setSquareTicker(ticker);
+        }}
         onError={() => setFailedTicker(ticker)}
       />
     </div>
