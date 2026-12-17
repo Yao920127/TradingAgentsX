@@ -16,6 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { lookupStockName, type MarketType } from "@/lib/stock-search";
 import type { AnalysisResponse, LiveMarketType } from "@/lib/types";
+import { CompanyLogo } from "@/components/shared/CompanyLogo";
 import { PdfPreviewModal } from "@/components/analysis/PdfPreviewModal";
 import { usePdfPreview } from "@/hooks/usePdfPreview";
 import { ChevronLeft, FileText, Play } from "lucide-react";
@@ -304,7 +305,9 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
 
           {/* Header */}
           <header className="flex flex-col gap-4 animate-fade-in md:flex-row md:items-end md:justify-between">
-            <div className="min-w-0">
+            <div className="flex min-w-0 items-center gap-4">
+              <CompanyLogo ticker={analysisResult.ticker} />
+              <div className="min-w-0">
               <h1 className="text-3xl font-bold sm:text-4xl">{companyName ?? analysisResult.ticker}</h1>
               <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
                 <span className="font-mono font-medium text-foreground/70">{analysisResult.ticker}</span>
@@ -325,6 +328,7 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
                   </>
                 )}
               </p>
+              </div>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-2">
               <Button variant="outline" onClick={() => router.push("/history")} className="gap-2 hover-lift">

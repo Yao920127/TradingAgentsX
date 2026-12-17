@@ -8,6 +8,7 @@ from typing import List, Dict, Optional
 from datetime import datetime
 
 from backend.app.services.pdf_generator import PDFGenerator
+from backend.app.services.logo_service import get_company_logo
 from tradingagents.dataflows.news_models import resolve_company_name
 from tradingagents.dataflows.finmind_common import _make_api_request, get_yfinance_ticker, normalize_stock_id
 
@@ -177,6 +178,7 @@ class DownloadService:
             deep_think_llm=deep_think_llm,
             quick_think_llm=quick_think_llm,
             company_name=company_name,
+            logo_png=get_company_logo(ticker),
         )
         
         # Generate filename: TICKER_Combined_Report_DATE.pdf

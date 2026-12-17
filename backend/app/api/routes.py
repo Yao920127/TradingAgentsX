@@ -1,7 +1,7 @@
 """
 API route definitions for TradingAgentsX Backend
 """
-from fastapi import APIRouter, Depends, HTTPException # type: ignore
+from fastapi import APIRouter, Depends, HTTPException, Response # type: ignore
 from datetime import datetime
 import logging
 import threading
@@ -22,6 +22,7 @@ from backend.app.models.schemas import (
 )
 from backend.app.services.trading_service import TradingService, DATA_API_KEY_ENV_VARS
 from backend.app.services.task_manager import task_manager
+from backend.app.services.logo_service import get_company_logo
 from backend.app.api.dependencies import get_trading_service, get_current_user_optional
 from backend.app.core.config import settings
 from tradingagents.agents.utils.debate_history import latest_round
@@ -293,6 +294,16 @@ async def get_tickers():
             {"symbol": "QQQ", "name": "Invesco QQQ Trust"},
         ]
     }
+
+
+@router.get("/logo/{ticker}")
+def get_logo(ticker: str):
+    """Company logo PNG (yfinance website -> favicon). 404 when none is available."""
+    logo = get_company_logo(ticker)
+    if logo is None:
+        raise HTTPException(status_code=404, detail="Logo not found")
+    return Response(content=logo, media_type="image/png",
+                    headers={"Cache-Control": "public, max-age=86400"})
 
 
 @router.post("/download/reports")
