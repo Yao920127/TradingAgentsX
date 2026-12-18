@@ -20,6 +20,20 @@ logger = logging.getLogger(__name__)
 class PriceService:
     """Service for loading and processing price data from data_cache"""
 
+    _OHLC_COLUMNS = ("Open", "High", "Low", "Close")
+
+    @staticmethod
+    def drop_incomplete_bars(df: pl.DataFrame) -> pl.DataFrame:
+        """移除 OHLC 有空值的 K 棒（例如尚未收盤的當日 K 棒沒有 Close），避免 float(None) 讓整張圖消失。"""
+        columns = [c for c in PriceService._OHLC_COLUMNS if c in df.columns]
+        if not columns:
+            return df
+        cleaned = df.drop_nulls(subset=columns)
+        dropped = df.height - cleaned.height
+        if dropped:
+            logger.info(f"略過 {dropped} 根 OHLC 不完整的 K 棒")
+        return cleaned
+
     @staticmethod
     def _resolve_yf_ticker(ticker: str) -> str:
         """台股代碼（4-6 位數字）轉成 Yahoo Finance 格式（.TW / .TWO），其他原樣回傳。"""
@@ -60,7 +74,9 @@ class PriceService:
         if intraday is None or len(intraday.frame) < 2:
             return None
 
-        frame = intraday.frame
+        frame = intraday.frame.dropna(subset=["Open", "High", "Low", "Close"])
+        if len(frame) < 2:
+            return None
         price_data = [
             {
                 "Date": row.Date.strftime("%Y-%m-%dT%H:%M"),
@@ -304,6 +320,10 @@ class PriceService:
         if df is None or df.is_empty():
             return None # type: ignore
 
+        df = PriceService.drop_incomplete_bars(df)
+        if df.is_empty():
+            return None # type: ignore
+
         # Use Adj Close if available, otherwise use Close
         close_field = "Adj Close" if "Adj Close" in df.columns else "Close"
 
@@ -334,7 +354,7 @@ class PriceService:
             List of dictionaries with price data
         """
         # Get recent data
-        recent_df = df.tail(limit)
+        recent_df = PriceService.drop_incomplete_bars(df).tail(limit)
         
         # Check if 'Adj Close' column exists
         has_adj_close = "Adj Close" in recent_df.columns
