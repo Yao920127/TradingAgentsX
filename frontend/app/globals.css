@@ -569,6 +569,116 @@
   );
 }
 
+/* Sell (決策 = 賣出): same structure as the default washes, red hue. */
+.ambient-wash-primary--sell {
+  background: radial-gradient(
+    circle at 40% 40%,
+    rgba(127, 29, 29, 0.14) 0%,
+    rgba(254, 232, 232, 0.85) 45%,
+    transparent 76%
+  );
+}
+
+.ambient-wash-secondary--sell {
+  background: radial-gradient(
+    circle at 60% 40%,
+    rgba(220, 38, 38, 0.11) 0%,
+    rgba(254, 242, 242, 0.85) 48%,
+    transparent 76%
+  );
+}
+
+.ambient-wash-tertiary--sell {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(185, 28, 28, 0.08) 0%,
+    rgba(238, 231, 231, 0.72) 48%,
+    transparent 76%
+  );
+}
+
+.dark .ambient-wash-primary--sell {
+  background: radial-gradient(
+    circle at 40% 40%,
+    rgba(127, 29, 29, 0.48) 0%,
+    rgba(248, 113, 113, 0.09) 42%,
+    transparent 72%
+  );
+}
+
+.dark .ambient-wash-secondary--sell {
+  background: radial-gradient(
+    circle at 60% 40%,
+    rgba(220, 38, 38, 0.16) 0%,
+    rgba(41, 10, 10, 0.55) 46%,
+    transparent 74%
+  );
+}
+
+.dark .ambient-wash-tertiary--sell {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(248, 113, 113, 0.08) 0%,
+    rgba(69, 10, 10, 0.18) 46%,
+    transparent 74%
+  );
+}
+
+/* Hold (決策 = 持有): same structure as the default washes, amber hue. */
+.ambient-wash-primary--hold {
+  background: radial-gradient(
+    circle at 40% 40%,
+    rgba(120, 72, 6, 0.14) 0%,
+    rgba(254, 249, 231, 0.85) 45%,
+    transparent 76%
+  );
+}
+
+.ambient-wash-secondary--hold {
+  background: radial-gradient(
+    circle at 60% 40%,
+    rgba(217, 119, 6, 0.11) 0%,
+    rgba(255, 251, 235, 0.85) 48%,
+    transparent 76%
+  );
+}
+
+.ambient-wash-tertiary--hold {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(180, 83, 9, 0.08) 0%,
+    rgba(238, 234, 222, 0.72) 48%,
+    transparent 76%
+  );
+}
+
+.dark .ambient-wash-primary--hold {
+  background: radial-gradient(
+    circle at 40% 40%,
+    rgba(120, 72, 6, 0.48) 0%,
+    rgba(251, 191, 36, 0.09) 42%,
+    transparent 72%
+  );
+}
+
+.dark .ambient-wash-secondary--hold {
+  background: radial-gradient(
+    circle at 60% 40%,
+    rgba(217, 119, 6, 0.16) 0%,
+    rgba(41, 27, 7, 0.55) 46%,
+    transparent 74%
+  );
+}
+
+.dark .ambient-wash-tertiary--hold {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(251, 191, 36, 0.08) 0%,
+    rgba(69, 46, 10, 0.18) 46%,
+    transparent 74%
+  );
+}
+
 .ambient-grid {
   background-image:
     linear-gradient(to right, rgba(23, 23, 28, 0.065) 1px, transparent 1px),

@@ -8,6 +8,7 @@ import { AnalysisProvider } from "@/context/AnalysisContext";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { AuthProvider } from "@/contexts/auth-context";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { AmbientToneProvider } from "@/contexts/AmbientToneContext";
 import { SyncInitializer } from "@/components/providers/SyncInitializer";
 
 // Documented fallbacks for the proprietary Unica77 (UI) / CohereText (display) faces.
@@ -148,12 +149,14 @@ export default function RootLayout({
             <AuthProvider>
               <SyncInitializer />
               <AnalysisProvider>
-                <div className="flex flex-col min-h-screen bg-background relative isolate">
-                  <AmbientBackground />
-                  <Header />
-                  <main className="relative flex-1">{children}</main>
-                  <Footer />
-                </div>
+                <AmbientToneProvider>
+                  <div className="flex flex-col min-h-screen bg-background relative isolate">
+                    <AmbientBackground />
+                    <Header />
+                    <main className="relative flex-1">{children}</main>
+                    <Footer />
+                  </div>
+                </AmbientToneProvider>
               </AnalysisProvider>
             </AuthProvider>
           </LanguageProvider>

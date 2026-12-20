@@ -28,6 +28,7 @@ import {
   getModelDisplayName,
   type DecisionSignal,
 } from "@/lib/report-utils";
+import { useAmbientTone } from "@/contexts/AmbientToneContext";
 
 /** Read a dot-separated path out of the reports object. */
 const getNestedValue = (obj: unknown, path: string): unknown =>
@@ -104,6 +105,14 @@ export function ResultsView({ analysisResult, marketType, banner }: ResultsViewP
   const reports = analysisResult.reports;
   const decision = useMemo(() => extractDecisionFromResult(analysisResult), [analysisResult]);
   const theme = SIGNAL_THEME[decision.signal];
+
+  // Tint the whole-page ambient background to match this report's verdict,
+  // and reset it on unmount so other pages keep the default (neutral) wash.
+  const { setTone } = useAmbientTone();
+  useEffect(() => {
+    setTone(decision.signal === "unknown" ? "neutral" : decision.signal);
+    return () => setTone("neutral");
+  }, [decision.signal, setTone]);
 
   const finalDecision = asContent(reports?.final_trade_decision);
   const finalSummary = finalDecision ? summarize(finalDecision, BANNER_SUMMARY_LENGTH) : "";

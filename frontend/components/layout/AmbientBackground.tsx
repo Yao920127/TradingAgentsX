@@ -1,22 +1,49 @@
 "use client";
 
+import { cn } from "@/lib/utils";
+import { useAmbientTone } from "@/contexts/AmbientToneContext";
+
 /**
  * Global ambient background for TradingAgentsX.
  *
  * Layered purely with GPU-composited CSS gradients, an architectural 48px grid
  * with a radial vignette mask, subtle horizon telemetry arcs, and a faint
  * SVG grain overlay. Respects light/dark theme tokens and `prefers-reduced-motion`.
+ *
+ * The color washes also reflect the current page's AmbientTone (set via
+ * AmbientToneContext), so an analysis result's buy/sell/hold verdict tints
+ * the whole-page glow, not just its own verdict card.
  */
 export function AmbientBackground() {
+  const { tone } = useAmbientTone();
+
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
     >
       {/* 1. Atmospheric color washes */}
-      <div className="ambient-wash-primary absolute -top-[22%] -left-[12%] h-[68vh] w-[68vw] rounded-full blur-[110px]" />
-      <div className="ambient-wash-secondary absolute -top-[14%] -right-[10%] h-[58vh] w-[58vw] rounded-full blur-[120px]" />
-      <div className="ambient-wash-tertiary absolute -bottom-[24%] left-[18%] h-[52vh] w-[62vw] rounded-full blur-[130px]" />
+      <div
+        className={cn(
+          "ambient-wash-primary absolute -top-[22%] -left-[12%] h-[68vh] w-[68vw] rounded-full blur-[110px]",
+          tone === "sell" && "ambient-wash-primary--sell",
+          tone === "hold" && "ambient-wash-primary--hold",
+        )}
+      />
+      <div
+        className={cn(
+          "ambient-wash-secondary absolute -top-[14%] -right-[10%] h-[58vh] w-[58vw] rounded-full blur-[120px]",
+          tone === "sell" && "ambient-wash-secondary--sell",
+          tone === "hold" && "ambient-wash-secondary--hold",
+        )}
+      />
+      <div
+        className={cn(
+          "ambient-wash-tertiary absolute -bottom-[24%] left-[18%] h-[52vh] w-[62vw] rounded-full blur-[130px]",
+          tone === "sell" && "ambient-wash-tertiary--sell",
+          tone === "hold" && "ambient-wash-tertiary--hold",
+        )}
+      />
 
       {/* 2. Precision quantitative grid with radial fade */}
       <div className="ambient-grid absolute inset-0" />
