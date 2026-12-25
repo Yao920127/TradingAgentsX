@@ -27,4 +27,5 @@ rich
 questionary
 langchain_anthropic
 langchain-google-genai
+textual
 git+https://github.com/toon-format/toon-python.git

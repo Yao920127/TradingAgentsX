@@ -350,22 +350,15 @@ cd TradingAgentsX
 #### 2️⃣ 後端設置
 
 ```bash
-# 第一次使用：用 uv 建立 tradingagentsx 虛擬環境（~/tradingagentsx）並安裝依賴，之後不需重複
-uv venv ~/tradingagentsx --prompt tradingagentsx
-uv pip install --python ~/tradingagentsx/bin/python -e . -r backend/requirements.txt
-
-# 啟用虛擬環境
-source ~/tradingagentsx/bin/activate
-
-# 之後新增或更新套件一律用 uv，例如：
-# uv pip install -e . -r backend/requirements.txt
+uv venv tradingagentsx
+uv pip install --python tradingagentsx -r requirements.txt -r backend/requirements.txt -e .
 
 # 配置環境變數
 cp .env.example .env
 # 編輯 .env 填入 API 金鑰
 
 # 啟動後端
-python -m backend
+./tradingagentsx/bin/python -m backend
 ```
 
 後端服務：
@@ -387,14 +380,11 @@ bun run --cwd frontend dev
 
 #### 4️⃣ 終端機介面（TUI，選用）
 
-除了 Web 介面，也可以直接在終端機中執行分析。TUI 以 [Textual](https://github.com/Textualize/textual) 打造，`uv pip install -e .` 會一併安裝。
+除了 Web 介面，也可以直接在終端機中執行分析。TUI 以 [Textual](https://github.com/Textualize/textual) 打造
 
 ```bash
-# 確保已完成後端設置並啟用虛擬環境
-source ~/tradingagentsx/bin/activate
-
 # 啟動 TUI
-python -m tui.main
+./tradingagentsx/bin/python -m tui.main
 ```
 
 - 於設定畫面選擇市場、股票代碼、分析師團隊、LLM 與嵌入模型；API 金鑰可留空改用 `.env` 中的設定
