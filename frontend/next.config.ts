@@ -40,11 +40,13 @@ const nextConfig: NextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-eval' 'unsafe-inline'",  // Required for Next.js
+              // unsafe-eval / unsafe-inline are required for Next.js; the TradingView host serves the widget scripts
+              "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://widgets.tradingview-widget.com",
               "style-src 'self' 'unsafe-inline'",  // Required for Tailwind
               "img-src 'self' data: blob: https:",
               "font-src 'self' data:",
-              "connect-src 'self' https://api.openai.com https://api.anthropic.com https://api.x.ai https://api.deepseek.com https://api.tauric.ai/v1 https://dashscope-intl.aliyuncs.com https://generativelanguage.googleapis.com https://*.alphavantage.co https://api.finmindtrade.com",
+              "connect-src 'self' https://api.openai.com https://api.anthropic.com https://api.x.ai https://api.deepseek.com https://api.tauric.ai/v1 https://dashscope-intl.aliyuncs.com https://generativelanguage.googleapis.com https://*.alphavantage.co https://api.finmindtrade.com https://widgets.tradingview-widget.com",
+              "frame-src https://www.tradingview-widget.com https://widgets.tradingview-widget.com",
               "frame-ancestors 'none'",
               "base-uri 'self'",
               "form-action 'self'",

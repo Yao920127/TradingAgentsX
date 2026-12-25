@@ -6,6 +6,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { IndexTicker } from "@/components/market/TradingViewWidget";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { ApiSettingsDialog } from "@/components/settings/ApiSettingsDialog";
 import { LanguageSwitcher } from "@/components/settings/LanguageSwitcher";
@@ -123,6 +124,9 @@ export function Header() {
             </div>
           </nav>
         )}
+      </div>
+      <div className="border-t border-border">
+        <IndexTicker />
       </div>
     </header>
   );
